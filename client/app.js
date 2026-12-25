@@ -72,7 +72,7 @@
       : `这次预计道行加${gain}，吐纳后本层道行 ${p.exp + gain} / ${S.expNeed}。`;
     const fullIn = st.current >= cfg.constants.STAMINA_MAX ? '心神已满' : `心神恢复满还需约${(cfg.constants.STAMINA_MAX - st.current) * 10}分钟`;
     return `${header()}<p class="muted" style="margin:4px 0 10px">这页打坐吐纳：花心神换道行，升境界。</p>
-    ${p.potentialPoints > 0 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点资质点，去加点 →</button>` : ''}
+    ${p.potentialPoints > 0 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点可分配点数，去加点 →</button>` : ''}
     <img src="/cultivate.webp" alt="闭关参悟" style="width:100%;border-radius:6px"><p class="story">盘膝坐下，呼吸渐缓。<br>灵气自百会而入，走完一周天。</p><div class="card">
       <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
       <div class="bar exp"><i style="width:${pct}%"></i></div>
@@ -81,7 +81,7 @@
     </div>
     <div class="card"><h2>今日修行</h2>
       <div class="stat"><span>今日已吐纳</span><span>${S.save.counters.cultivateToday} 次</span></div>
-      <div class="stat"><span>当前悟性</span><span>${wit}（越高吐纳道行越多）</span></div>
+      <div class="stat"><span>修炼速度</span><span>${wit}（越高吐纳道行越多）</span></div>
       <div class="stat"><span><svg class="ic"><use href="#i-heart"/></svg> 心神</span><span>${st.current} / ${cfg.constants.STAMINA_MAX} · ${fullIn}</span></div>
       <div class="stat"><span>洞府静修</span><span>${S.offlinePreview.exp > 0 ? `可领道行${S.offlinePreview.exp}，回主城领取` : '离线积累道行，上限十二小时'}</span></div>
     </div>
@@ -108,7 +108,7 @@
     const revenge = a.revengeList.length ? `<div class="card"><h2>因果簿</h2>${a.revengeList.map(r => `<div class="row"><span>${esc(r.name || '道友')} 曾胜你镜像</span><button class="small" data-challenge="${esc(r.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>复仇（耗心神十）</button></div>`).join('')}<div class="muted">复仇胜额外剑望加五；被挑战的镜像不扣任何东西。</div></div>` : '';
     const reports = a.reports.slice(0, 8).map((r, i) => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><button class="small" data-report="${i}">看战报</button></div>`).join('');
     const rankHtml = rank ? `<div class="card"><h2>论剑榜</h2>${rank.slice(0, 20).map((r, i) => `<div class="stat"><span>第${i + 1}名 ${esc(r.name)}${r.code ? ' · ' + r.code : ''}<div class="muted">${esc(r.realm || '')} ${r.level}级${r.title ? ' · ' + esc(r.title) : ''} · ${r.wins}胜</div></span><span>剑望 ${r.reputation}</span></div>`).join('') || '<div class="muted">榜上暂无他人</div>'}</div>` : '';
-    return `${header()}<p class="muted" style="margin:4px 0 10px">这页打架：赢材料和剑望，输也有保底。</p>${p.potentialPoints >= 5 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点资质点，先加点再打 →</button>` : ''}<div class="card"><img src="/arena.webp" alt="论剑台" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">论剑台</h2>
+    return `${header()}<p class="muted" style="margin:4px 0 10px">这页打架：赢材料和剑望，输也有保底。</p>${p.potentialPoints >= 5 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点可分配点数，先加点再打 →</button>` : ''}<div class="card"><img src="/arena.webp" alt="论剑台" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">论剑台</h2>
       <div class="stat"><span>剑望</span><span>${p.reputation}</span></div>
       <div class="stat"><span>今日排位</span><span>${a.challengesToday} / ${cfg.constants.RANKED_FREE_PER_DAY} 场</span></div>
       <div class="stat"><span>战绩</span><span>${a.wins} 胜 ${a.losses} 负</span></div>
@@ -173,7 +173,7 @@
   function viewCharacter() {
     const p = S.save.player, d = S.derived;
     const pendingTotal = Object.values(pendingAlloc).reduce((a, b) => a + b, 0);
-    const statDesc = { con: '气血', str: '攻伐', end: '护体', agi: '遁速', wit: '灵力与吐纳' };
+    const statDesc = { con: '气血', str: '攻伐', end: '护体', agi: '遁速', wit: '蓝耗与吐纳' };
     const stats = Object.keys(cfg.statNames).map(k => `<div class="stat"><span>${cfg.statNames[k]} ${p.baseStats[k]}${pendingAlloc[k] ? ' +' + pendingAlloc[k] : ''} <span class="muted">上限${S.statCap} · 主${statDesc[k]}</span></span>
       <span><button class="small" data-alloc="${k}|-1" ${pendingAlloc[k] ? '' : 'disabled'}>减</button> <button class="small" data-alloc="${k}|1" ${p.potentialPoints - pendingTotal > 0 && p.baseStats[k] + (pendingAlloc[k] || 0) < S.statCap ? '' : 'disabled'}>加</button></span></div>`).join('');
     const slots = p.skillSlots.map((id, i) => {
@@ -187,15 +187,15 @@
         const cond = s.unlock.level ? `${s.unlock.level}级解锁` : `剑望${s.unlock.reputation}兑换`;
         const equippedHere = p.skillSlots[selectedSlot] === s.id;
         const equippedElse = p.skillSlots.includes(s.id) && !equippedHere;
-        return `<div class="stat"><span><b>${s.name}</b> <span class="tag">${s.gradeTag}</span>${equippedHere ? '<span class="tag tag-rec">已装备</span>' : equippedElse ? '<span class="tag">其他栏已装备</span>' : ''}<div class="muted">${s.desc} · 灵力${s.mpCost}</div></span>
+        return `<div class="stat"><span><b>${s.name}</b> <span class="tag">${s.gradeTag}</span>${equippedHere ? '<span class="tag tag-rec">已装备</span>' : equippedElse ? '<span class="tag">其他栏已装备</span>' : ''}<div class="muted">${s.desc} · 蓝耗${s.mpCost}</div></span>
         ${unlocked ? `<button class="small" data-pickskill="${s.id}" ${equippedHere ? 'disabled' : ''}>${equippedHere ? '已装备' : '装备'}</button>` : s.unlock.reputation ? `<button class="small" data-unlock="${s.id}" ${p.reputation >= s.unlock.reputation ? '' : 'disabled'}>${p.reputation >= s.unlock.reputation ? cond : `剑望${p.reputation}/${s.unlock.reputation}，还差${s.unlock.reputation - p.reputation}`}</button>` : `<span class="muted">${cond}</span>`}</div>`;
       }).join('')}<div class="grid2"><button class="small" data-pickskill="">卸下此栏</button><button class="small" id="closePicker">收起</button></div></div>` : '';
     const equips = p.inventory.filter(e => e.equipped).map(eq => `<div class="stat ${eq.durability <= 0 ? 'dead' : ''}"><span class="q-${eq.quality}">${equipName(eq)}</span><span>${eq.enhanceLevel ? cnNum[eq.enhanceLevel] + '重 · ' : ''}器蕴 ${eq.durability}/${eq.maxDurability}${eq.durability <= 0 ? ' · 属性失效，去炼器温养' : ''}</span></div>`).join('');
-    return `${header()}<p class="muted" style="margin:4px 0 10px">这页加点选功法：决定你打架强不强。</p><div class="card"><h2>五维与资质点</h2>
-      <div class="muted">资质点剩余 ${p.potentialPoints - pendingTotal} 点${pendingTotal ? `（待保存 ${pendingTotal} 点）` : ''}</div>${stats}
+    return `${header()}<p class="muted" style="margin:4px 0 10px">这页加点选功法：决定你打架强不强。</p><div class="card"><h2>加点</h2>
+      <div class="muted">可分配点数剩余 ${p.potentialPoints - pendingTotal} 点${pendingTotal ? `（待保存 ${pendingTotal} 点）` : ''}</div>${stats}
       <div class="grid2" style="margin-top:10px"><button class="primary" id="saveAlloc" ${pendingTotal ? '' : 'disabled'}>${pendingTotal ? `保存加点（${pendingTotal}点）` : '保存加点'}</button>
-      <button id="resetStats" ${p.resetCountToday ? 'disabled' : ''}>${p.resetCountToday ? '今日已重塑根骨' : '重塑根骨（免费）'}</button></div></div>
-    <div class="card"><h2>派生属性${pendingTotal ? '（加点预览）' : ''}</h2>
+      <button id="resetStats" ${p.resetCountToday ? 'disabled' : ''}>${p.resetCountToday ? '今日已重置加点' : '重置加点（免费）'}</button></div></div>
+    <div class="card"><h2>战斗属性${pendingTotal ? '（加点预览）' : ''}</h2>
       ${Object.keys(cfg.derivedNames).map(k => {
         const delta = { hp: (pendingAlloc.con || 0) * 12, atk: (pendingAlloc.str || 0) * 2, def: Math.round((pendingAlloc.end || 0) * 1.5), spd: pendingAlloc.agi || 0, mp: (pendingAlloc.wit || 0) * 5 }[k] || 0;
         return `<div class="stat"><span>${cfg.derivedNames[k]}</span><span>${d[k]}${delta ? ` <span class="hint-good">→ ${d[k] + delta}</span>` : ''}</span></div>`;
@@ -229,7 +229,7 @@
   function levelUpModal(ups) {
     if (!ups || !ups.length) return;
     const last = ups[ups.length - 1];
-    showModal(`<h2>${esc(last.realm)}</h2><p>${esc(last.text || '境界精进，资质点增加。')}</p><p class="muted">已升至${last.level}级，资质点待分配。</p><button class="primary" style="width:100%" id="goAllocate">去角色页加点</button>`);
+    showModal(`<h2>${esc(last.realm)}</h2><p>${esc(last.text || '境界精进，可分配点数增加。')}</p><p class="muted">已升至${last.level}级，可分配点数待分配。</p><button class="primary" style="width:100%" id="goAllocate">去角色页加点</button>`);
     const b = document.querySelector('#goAllocate'); if (b) b.onclick = () => { document.querySelector('#modal').classList.remove('open'); go('character'); };
   }
   function render() {
@@ -281,7 +281,7 @@
     });
     on('#closePicker', () => { selectedSlot = null; render(); });
     on('#saveAlloc', () => act('allocate', pendingAlloc, () => { pendingAlloc = {}; toast('加点已生效，论剑镜像已更新'); }));
-    on('#resetStats', () => { if (confirm('重塑根骨？资质点全额返还。')) act('resetStats', {}, r => toast(`返还资质点${r.returned}点`)); });
+    on('#resetStats', () => { if (confirm('重置加点？可分配点数全额返还。')) act('resetStats', {}, r => toast(`返还可分配点数${r.returned}点`)); });
     document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { selectedSlot = Number(b.dataset.slot); render(); });
     document.querySelectorAll('[data-pickskill]').forEach(b => b.onclick = () => act('equipSkill', { slot: selectedSlot, skillId: b.dataset.pickskill || null }, () => { selectedSlot = null; toast('功法已更新'); }));
     document.querySelectorAll('[data-unlock]').forEach(b => b.onclick = () => act('unlockSkill', { skillId: b.dataset.unlock }, () => toast('功法已解锁')));
