@@ -55,7 +55,7 @@
       ${st.current >= cfg.constants.STAMINA_MAX && !overflowFull ? '<div class="muted" style="margin-top:8px">心神已满，补给溢出保存（上限二百）。</div>' : ''}
       ${S.offlinePreview.exp > 0 ? `<div class="row" style="margin-top:12px"><span>洞府静修：道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}</span><button class="small primary" id="offlineBtn">领取</button></div>` : '<div class="muted" style="margin-top:10px">离线积累道行，上限十二小时。</div>'}
     </div>
-    <div class="card"><h2>论剑实录（与你相关）</h2>
+    <button id="rulesBtn" style="width:100%;border:none">玩法说明 · 排行奖励</button><div class="card"><h2>论剑实录（与你相关）</h2>
       ${myReports || '<div class="muted">暂无记录，去打第一场。</div>'}
     </div>`;
   }
@@ -242,6 +242,7 @@
   function bind() {
     document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const need = { forge: 3, quests: 2 }[b.dataset.go]; if (need && S.save.player.level < need) return toast(need + '级开启，先吐纳升境界'); go(b.dataset.go); });
     const on = (sel, fn) => { const el = $(sel); if (el) el.onclick = fn; };
+    on('#rulesBtn', () => showModal('<h2>玩法说明</h2><p>吐纳升境界，论剑赢材料炼剑，再回去打更强的人。</p><p>心神是行动力，午晚有补给。每日前五场排位涨剑望，周日晚十点按剑望排名发奖。</p><p>输了也有保底材料，连败有加成。</p>'));
     on('#usePill', () => act('usePill', {}, () => toast('心神已补')));
     on('#supplyNoon', () => act('claimSupply', { slot: 'noon' }, () => toast('午间补给已领')));
     on('#supplyNight', () => act('claimSupply', { slot: 'night' }, () => toast('晚间补给已领')));

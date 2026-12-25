@@ -144,7 +144,8 @@ export function usePill(cfg, save, now) {
   return { current: save.stamina.current };
 }
 export function offlinePreview(cfg, save, now) {
-  const minutes = Math.min(Math.floor((now - save.offline.lastSettleAt) / 60000), cfg.constants.OFFLINE_CAP_MIN);
+  const ageMin = Math.floor((now - (save.player.createdAt || now)) / 60000);
+  const minutes = Math.max(0, Math.min(Math.floor((now - save.offline.lastSettleAt) / 60000), cfg.constants.OFFLINE_CAP_MIN, ageMin));
   if (minutes <= 0) return { minutes: 0, exp: 0, capped: false };
   const wit = derivedStats(cfg, save.player).effectiveStats.wit;
   const exp = Math.floor(minutes * cfg.constants.OFFLINE_RATE * (1 + Math.min(wit, 100) * cfg.constants.OFFLINE_WIT_FACTOR));
