@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>问剑堂</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=a21e9987d2">
+<link rel="stylesheet" href="/style.css?v=340cad8026">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27 fill=%27%23d8b36a%27%3E%E5%89%91%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -30,7 +30,7 @@
 <button data-tab="home" class="on"><svg class="ic"><use href="#i-home"/></svg> 主城</button><button data-tab="cultivate"><svg class="ic"><use href="#i-cult"/></svg> 参悟</button><button data-tab="arena"><svg class="ic"><use href="#i-arena"/></svg> 论剑</button><button data-tab="forge"><svg class="ic"><use href="#i-forge"/></svg> 炼器</button><button data-tab="character"><svg class="ic"><use href="#i-char"/></svg> 角色</button><button data-tab="quests"><svg class="ic"><use href="#i-quest"/></svg> 课业</button>
 </div></nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-<script src="/app.js?v=a21e9987d2"></script>
+<script src="/app.js?v=340cad8026"></script>
 <script type="module">
 // 服务端版适配层：意图走接口，结算全在服务端。正式版登录换微信/抖音授权。
 const cfg = await (await fetch('/config')).json();
@@ -76,19 +76,19 @@ function askName() {
   return new Promise((resolve) => {
     const pool = ['听雨剑客', '青衫客', '归鸿', '寒江雪', '一剑霜寒', '夜行舟', '松下问童', '白鹭洲', '临渊', '破晓'];
     document.querySelector('#app').innerHTML = `<h1>问剑堂</h1><div class="sub">文字仙侠 · 吐纳参悟 · 论剑江湖</div>
-    <img src="/hero.webp" alt="" style="width:100%;border-radius:6px"><h1>问剑堂</h1><div class="card"><h2>先起个道号</h2>
+    <img src="/hero.webp" alt="" style="width:100%;margin:14px 0 6px"><div class="card" style="padding-top:10px"><h2>先起个道号</h2>
     <p class="muted">道号会显示在论剑榜和对手的因果簿里，起好再进堂。</p>
     <input id="nameInput" maxlength="12" placeholder="输入道号（最多十二个字）" autocomplete="off">
     <div class="grid2" style="margin-top:12px">
       <button id="randomName">随机一个</button>
-      <button id="enterBtn" class="primary" disabled>进入问剑堂</button>
+      <button id="enterBtn" class="primary">进入问剑堂</button>
     </div></div>`;
     const input = document.querySelector('#nameInput');
     const enter = document.querySelector('#enterBtn');
     input.addEventListener('input', () => { enter.disabled = !input.value.trim(); });
     document.querySelector('#randomName').onclick = () => { input.value = pool[Math.floor(Math.random() * pool.length)]; enter.disabled = false; };
     enter.onclick = () => { const v = input.value.trim().slice(0, 12); if (!v) return; localStorage.setItem('wjt_name', v); resolve(v); };
-    input.focus();
+    input.value = pool[Math.floor(Math.random() * pool.length)];
   });
 }
 window.WJT_START(adapter, cfg);
