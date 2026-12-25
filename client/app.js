@@ -22,7 +22,7 @@
     const p = S.save.player, st = S.save.stamina;
     const pct = Math.min(100, st.current / cfg.constants.STAMINA_MAX * 100);
     const nextIn = st.current >= cfg.constants.STAMINA_MAX ? '已满' : `下一点约${Math.max(1, Math.ceil((600000 - (Date.now() - st.lastTickAt) % 600000) / 60000))}分钟`;
-    return `<div class="topbar"><div class="row" style="font-size:15px"><span><b>${esc(p.name)}</b> · ${esc(S.realm)}</span><span class="num">心神 ${st.current}/${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '溢出' : ''} · 战力 ${S.derived.powerScore}${p.pills ? ` · 聚神丹×${p.pills}` : ''}</span></div><div class="bar"><i style="width:${pct}%"></i></div>${p.pills ? '<button class="small" id="usePill">服用聚神丹（心神加二十）</button>' : ''}</div>`;
+    return `<div class="topbar"><div class="row" style="font-size:13px;color:#96835f"><span><b>${esc(p.name)}</b> · ${esc(S.realm)}</span><span class="num">心神 ${st.current}/${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '溢出' : ''} · 战力 ${S.derived.powerScore}${p.pills ? ` · 聚神丹×${p.pills}` : ''}</span></div><div class="bar"><i style="width:${pct}%"></i></div>${p.pills ? '<button class="small" id="usePill">服用聚神丹（心神加二十）</button>' : ''}</div>`;
   }
   function viewHome() {
     const p = S.save.player, st = S.save.stamina, a = S.save.arena;
