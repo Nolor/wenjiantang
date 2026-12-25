@@ -181,7 +181,7 @@
     return `${header()}${list(quests.daily, '修行课业（每日）')}${list(quests.weekly, '宗门功课（每周）')}
     <div class="card muted">宗门大比每周日晚十点结算：按剑望排名发奖，随后剑望软重置。跨天未领的课业奖励作废。</div>`;
   }
-  function showModal(html) { $('#sheet').innerHTML = html + '<button style="width:100%;margin-top:14px" id="closeModal">关闭</button>'; $('#modal').classList.add('open'); $('#closeModal').onclick = () => $('#modal').classList.remove('open'); }
+  function showModal(html) { $('#sheet').innerHTML = html + '<button style="width:100%;margin-top:14px" id="closeModal">关闭</button>'; $('#modal').classList.add('open'); const close = () => $('#modal').classList.remove('open'); $('#closeModal').onclick = close; $('#modal').onclick = (e) => { if (e.target.id === 'modal') close(); }; document.onkeydown = (e) => { if (e.key === 'Escape') close(); }; $('#closeModal').focus(); }
   function showReport(report) {
     const loot = Object.keys(report.loot || {}).length ? matText(report.loot) : '无';
     showModal(`<div class="${report.win ? 'win' : 'lose'}">${report.win ? '论剑得胜' : '论剑落败'}</div>
