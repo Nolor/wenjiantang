@@ -54,7 +54,7 @@ function serveStatic(req, res, urlPath) {
   if (!rel) return false;
   const file = path.join(root, rel);
   if (!file.startsWith(root) || !fs.existsSync(file)) return false;
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'text/plain' });
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'text/plain', 'Cache-Control': 'no-cache' });
   res.end(fs.readFileSync(file));
   return true;
 }
