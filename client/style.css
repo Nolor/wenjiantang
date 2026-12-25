@@ -72,3 +72,4 @@ button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){#app,button,.tabs svg{animation:none;transition:none}}
 
 #app img{max-height:190px;object-fit:cover}
+/* tabs3 */
