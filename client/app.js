@@ -77,7 +77,7 @@
       <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
       <div class="bar exp"><i style="width:${pct}%"></i></div>
       <p class="muted">打坐吐纳一次耗心神二十。${gainNote}材料去论剑台赢。</p>
-      <button class="primary bigbtn" id="cultivateBtn" style="width:100%" ${st.current < 20 ? 'disabled' : ''}>${st.current < 20 ? `心神不足，还差${20 - st.current}点，约${(20 - st.current) * 10}分钟恢复` : '打坐吐纳（耗心神二十）'}</button>
+      <button class="primary bigbtn" id="cultivateBtn" style="width:100%" ${st.current < 20 ? 'disabled' : ''}>${st.current < 20 ? `心神不足，还差${20 - st.current}点，约${(20 - st.current) * 10}分钟恢复，先去课业领奖或看论剑实录` : '打坐吐纳（耗心神二十）'}</button>
     </div>
     <div class="card"><h2>今日修行</h2>
       <div class="stat"><span>今日已吐纳</span><span>${S.save.counters.cultivateToday} 次</span></div>
