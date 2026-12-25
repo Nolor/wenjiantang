@@ -4,17 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>问剑堂</title>
-<link rel="stylesheet" href="/style.css?v=adaaa27c2b">
+<link rel="stylesheet" href="/style.css?v=5e62da55a3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27 fill=%27%23d8b36a%27%3E%E5%89%91%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<div id="toast"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
+<symbol id="i-realm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M8 14h8"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M5 19L17 7M14 4l6 6M4 14l6 6"/></symbol>
+<symbol id="i-rep" viewBox="0 0 24 24"><path d="M6 21V4h11l-2.5 4L17 12H6"/></symbol>
+<symbol id="i-iron" viewBox="0 0 24 24"><path d="M4 17l4-9h8l4 9zM8 17h8"/></symbol>
+<symbol id="i-cold" viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></symbol>
+<symbol id="i-jade" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></symbol>
+<symbol id="i-cult" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
+<symbol id="i-arena" viewBox="0 0 24 24"><path d="M5 5l11 11M19 5L8 16M5 19h4M15 19h4"/></symbol>
+<symbol id="i-forge" viewBox="0 0 24 24"><path d="M4 20h16M6 20v-6h12v6M12 14V6M9 6h6"/></symbol>
+<symbol id="i-char" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol>
+<symbol id="i-quest" viewBox="0 0 24 24"><path d="M7 4h10v16H7zM10 9h4M10 13h4"/></symbol>
+</defs></svg><div id="toast"></div>
 <main id="app"><p style="text-align:center;padding:40px">正在进入问剑堂…</p></main>
 <nav class="tabs" style="display:none"><div>
-<button data-tab="home" class="on">主城</button><button data-tab="cultivate">参悟</button><button data-tab="arena">论剑</button><button data-tab="forge">炼器</button><button data-tab="character">角色</button><button data-tab="quests">课业</button>
+<button data-tab="home" class="on"><svg class="ic"><use href="#i-home"/></svg> 主城</button><button data-tab="cultivate"><svg class="ic"><use href="#i-cult"/></svg> 参悟</button><button data-tab="arena"><svg class="ic"><use href="#i-arena"/></svg> 论剑</button><button data-tab="forge"><svg class="ic"><use href="#i-forge"/></svg> 炼器</button><button data-tab="character"><svg class="ic"><use href="#i-char"/></svg> 角色</button><button data-tab="quests"><svg class="ic"><use href="#i-quest"/></svg> 课业</button>
 </div></nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-<script src="/app.js?v=adaaa27c2b"></script>
+<script src="/app.js?v=5e62da55a3"></script>
 <script type="module">
 // 服务端版适配层：意图走接口，结算全在服务端。正式版登录换微信/抖音授权。
 const cfg = await (await fetch('/config')).json();

@@ -10,15 +10,12 @@ const engine = strip(fs.readFileSync(root + 'shared/engine.mjs', 'utf8'));
 const service = strip(fs.readFileSync(root + 'shared/service.mjs', 'utf8'));
 const css = fs.readFileSync(root + 'client/style.css', 'utf8');
 const app = fs.readFileSync(root + 'client/app.js', 'utf8');
+const indexBody = fs.readFileSync(root + 'client/index.html', 'utf8').split('<body>')[1].split('<script src=')[0];
 const html = `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>问剑堂</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27 fill=%27%23d8b36a%27%3E%E5%89%91%3C/text%3E%3C/svg%3E"><style>${css}</style></head><body>
-<div id="toast"></div>
-<main id="app"><p style="text-align:center;padding:40px">正在进入问剑堂…</p></main>
-<nav class="tabs" style="display:none"><div>
-<button data-tab="home" class="on">主城</button><button data-tab="cultivate">参悟</button><button data-tab="arena">论剑</button><button data-tab="forge">炼器</button><button data-tab="character">角色</button><button data-tab="quests">课业</button>
-</div></nav>
+${indexBody}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
 const CFG = ${cfg};

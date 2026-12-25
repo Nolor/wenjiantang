@@ -4,6 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cnNum = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  function floatText(t) { const d = document.createElement('div'); d.className = 'float'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1150); }
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2600); }
   function matText(cost) { return Object.entries(cost || {}).map(([k, v]) => `${cfg.materialNames[k] || (k === 'pill' ? '聚神丹' : k === 'reputation' ? '剑望' : k)}×${v}`).join(' '); }
   function missingText(cost) { const m = Object.entries(cost || {}).filter(([k, v]) => (S.save.player.materials[k] || 0) < v).map(([k, v]) => `缺${cfg.materialNames[k] || k}${v - (S.save.player.materials[k] || 0)}`); return m.length ? m.join('、') : ''; }
@@ -21,8 +22,8 @@
     const p = S.save.player, st = S.save.stamina;
     const pct = Math.min(100, st.current / cfg.constants.STAMINA_MAX * 100);
     const nextIn = st.current >= cfg.constants.STAMINA_MAX ? '已满' : `下一点约${Math.max(1, Math.ceil((600000 - (Date.now() - st.lastTickAt) % 600000) / 60000))}分钟`;
-    return `<div class="topbar"><div class="row"><b class="brand">问剑堂</b><span class="muted">${esc(p.name)} · ${esc(S.realm)}${p.title ? ' · ' + esc(p.title) : ''} · 战力 ${S.derived.powerScore}</span></div>
-    <div class="row" style="margin-top:6px"><span>心神</span><span class="num">${st.current} / ${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '（溢出）' : ''} · ${nextIn}</span></div>
+    return `<div class="topbar"><div class="row"><b class="brand">${esc(p.name)}</b><span class="muted"><svg class="ic"><use href="#i-realm"/></svg> ${esc(S.realm)} · <svg class="ic"><use href="#i-power"/></svg> 战力 ${S.derived.powerScore}</span></div>
+    <div class="row" style="margin-top:6px"><span><svg class="ic"><use href="#i-heart"/></svg> 心神</span><span class="num">${st.current} / ${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '（溢出）' : ''} · ${nextIn}</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="muted">吐纳耗二十 · 论剑耗十${p.pills ? ` · 聚神丹×${p.pills}` : ''}${p.pills ? ' <button class="small" id="usePill">服用聚神丹（加二十）</button>' : ''}</div></div>`;
   }
@@ -41,6 +42,8 @@
     const isNew = p.level === 1 && S.save.counters.cultivateToday === 0 && a.wins + a.losses === 0;
     const primaryGo = p.potentialPoints > 0 && p.level > 1 ? 'character' : 'cultivate';
     return `${header()}
+    <h1>问剑堂</h1><svg class="anchor" width="230" height="96" viewBox="0 0 230 96" fill="none"><path d="M0 84 L42 46 L76 68 L118 30 L156 64 L188 46 L230 78" stroke="#b39b63" stroke-width="2"/><g stroke="#5b4632" stroke-width="2.4" stroke-linecap="round"><path d="M115 2 L124 40 L118 52 L112 52 L106 40 Z" fill="#e8dcc0"/><path d="M96 56 Q115 48 134 56"/><path d="M112 56 L112 72 L118 72 L118 56"/><circle cx="115" cy="75" r="4" fill="#a33b2e" stroke="none"/></g></svg>
+    <p class="story">入堂第${dayX}日。${esc(p.name)}，${esc(S.realm)}。<br>今日，先修行，还是先问剑？</p>
     ${S.offlinePreview.exp > 0 ? `<div class="banner">洞府静修道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}，在下方每日补给处领取。</div>` : ''}
     ${isNew ? '<div class="card"><h2>新手三步</h2><div class="muted">一、先去参悟打坐吐纳升境界；二、升级后到角色页分配资质点；三、去论剑台赢材料炼第一把剑。</div></div>' : ''}
     <div class="card"><h2>每日补给 · 入堂第${dayX}日</h2><div class="grid2">
@@ -49,19 +52,9 @@
       ${st.current >= cfg.constants.STAMINA_MAX && !overflowFull ? '<div class="muted" style="margin-top:8px">心神已满，补给领了会溢出保存，上限二百，不浪费。</div>' : ''}
       ${S.offlinePreview.exp > 0 ? `<div class="row" style="margin-top:12px"><span>洞府静修：道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}</span><button class="small primary" id="offlineBtn">领取</button></div>` : '<div class="muted" style="margin-top:10px">洞府静修中，离线也会积累道行（上限十二小时）</div>'}
     </div>
-    <div class="grid2">
-      <button class="bigbtn ${primaryGo === 'cultivate' ? 'primary' : ''}" data-go="cultivate">参悟</button>
-      <button class="bigbtn" data-go="arena">论剑</button>
-      <button class="bigbtn" data-go="forge">炼器</button>
-      <button class="bigbtn ${primaryGo === 'character' ? 'primary' : ''}" data-go="character">角色${p.potentialPoints > 0 ? `（${p.potentialPoints}点待分配）` : ''}</button>
-      <button class="bigbtn" data-go="quests" style="grid-column:1/-1">课业</button>
-    </div>
-    <div class="card" style="margin-top:12px"><h2>今日</h2>
-      <div class="stat"><span>吐纳</span><span>${S.save.counters.cultivateToday} 次</span></div>
-      <div class="stat"><span>排位论剑</span><span>${a.challengesToday} / ${cfg.constants.RANKED_FREE_PER_DAY} 场（超出为切磋，材料减半）</span></div>
-      <div class="stat"><span>剑望</span><span>${p.reputation}</span></div>
-      <div class="stat"><span>材料</span><span>${Object.entries(p.materials).map(([k, v]) => cfg.materialNames[k] + ' ' + v).join(' · ')}</span></div>
-    </div>
+    <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
+    <button data-go="arena" style="width:100%;border:none">去论剑台 →</button>
+    <div class="iconline"><span><svg class="ic"><use href="#i-cult"/></svg> 吐纳 ${S.save.counters.cultivateToday}次</span><span><svg class="ic"><use href="#i-arena"/></svg> 排位 ${a.challengesToday}/${cfg.constants.RANKED_FREE_PER_DAY}</span><span><svg class="ic"><use href="#i-rep"/></svg> 剑望 ${p.reputation}</span></div>
     <div class="card"><h2>论剑实录（与你相关）</h2>
       ${myReports || '<div class="muted">暂无与你相关的论剑记录。去论剑台打第一场，胜负会记在这里。</div>'}
     </div>`;
@@ -78,7 +71,7 @@
     const fullIn = st.current >= cfg.constants.STAMINA_MAX ? '心神已满' : `心神恢复满还需约${(cfg.constants.STAMINA_MAX - st.current) * 10}分钟`;
     return `${header()}
     ${p.potentialPoints > 0 ? `<div class="card"><b>有 ${p.potentialPoints} 点资质点待分配</b><div class="muted">分配后战力立刻提升，论剑镜像同步更新。</div><button data-go="character" style="margin-top:8px;width:100%">去角色页加点（${p.potentialPoints}点）</button></div>` : ''}
-    <div class="card"><h2>闭关参悟</h2>
+    <p class="story">盘膝坐下，呼吸渐缓。<br>灵气自百会而入，走完一周天。</p><div class="card">
       <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
       <div class="bar exp"><i style="width:${pct}%"></i></div>
       <p class="muted">打坐吐纳一次耗心神二十。${gainNote}吐纳只产道行，材料要去论剑台赢。</p>
@@ -87,7 +80,7 @@
     <div class="card"><h2>今日修行</h2>
       <div class="stat"><span>今日已吐纳</span><span>${S.save.counters.cultivateToday} 次</span></div>
       <div class="stat"><span>当前悟性</span><span>${wit}（越高吐纳道行越多）</span></div>
-      <div class="stat"><span>心神</span><span>${st.current} / ${cfg.constants.STAMINA_MAX} · ${fullIn}</span></div>
+      <div class="stat"><span><svg class="ic"><use href="#i-heart"/></svg> 心神</span><span>${st.current} / ${cfg.constants.STAMINA_MAX} · ${fullIn}</span></div>
       <div class="stat"><span>洞府静修</span><span>${S.offlinePreview.exp > 0 ? `可领道行${S.offlinePreview.exp}，回主城领取` : '离线积累道行，上限十二小时'}</span></div>
     </div>
     <div class="card"><h2>接下来</h2>
@@ -223,7 +216,7 @@
   }
   let lastFocus = null;
   function showModal(html) { lastFocus = document.activeElement; $('#sheet').innerHTML = html + '<button style="width:100%;margin-top:14px" id="closeModal">关闭</button>'; $('#modal').classList.add('open'); const close = () => { $('#modal').classList.remove('open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }; $('#closeModal').onclick = close; $('#modal').onclick = (e) => { if (e.target.id === 'modal') close(); }; document.onkeydown = (e) => { if (e.key === 'Escape') close(); }; $('#closeModal').focus(); }
-  function showReport(report) {
+  function showReport(report) { setTimeout(() => document.querySelectorAll('.ev').forEach((el, i) => setTimeout(() => el.classList.add('show'), 650 * (i + 1))), 60);
     const loot = Object.keys(report.loot || {}).length ? matText(report.loot) : '无';
     showModal(`<div class="${report.win ? 'win' : 'lose'}">${report.win ? '论剑得胜' : '论剑落败'}</div>
       <div class="muted">对手 ${esc(report.opponentName)} · ${report.isRanked ? '排位' : '切磋'} · 掉落 ${loot} · 剑望${report.reputationDelta >= 0 ? '加' : '减'}${Math.abs(report.reputationDelta)}${report.durabilityCost ? ' · 已装备法器器蕴减一' : ''}</div>
@@ -255,7 +248,7 @@
     on('#cultivateBtn', () => {
       const btn = document.querySelector('#cultivateBtn');
       let done = false;
-      const finish = () => { if (done) return; done = true; act('cultivate', {}, r => { toast(`吐纳道行加${r.exp}`); levelUpModal(r.levelUps); }); };
+      const finish = () => { if (done) return; done = true; act('cultivate', {}, r => { floatText(`道行 +${r.exp}`); levelUpModal(r.levelUps); }); };
       btn.disabled = true; btn.textContent = '运功中…点此跳过';
       btn.onclick = finish;
       setTimeout(finish, 3000);
