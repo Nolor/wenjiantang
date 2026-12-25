@@ -41,11 +41,10 @@
     return `${header()}
     <h1>问剑堂</h1><svg class="anchor" width="300" height="120" viewBox="0 0 300 120" fill="none"><path d="M0 92 Q50 58 92 80 T196 66 T300 88 V120 H0Z" fill="#cbb98d" opacity=".45"/><path d="M0 104 Q64 76 124 94 T300 100 V120 H0Z" fill="#a98f5f" opacity=".4"/><path d="M18 84 Q70 44 118 70" stroke="#8a744a" stroke-width="1.6"/><path d="M182 70 Q232 40 284 76" stroke="#8a744a" stroke-width="1.6"/><g><path d="M150 8 L157 46 L152.5 58 L147.5 58 L143 46Z" fill="#efe4c8" stroke="#5b4632" stroke-width="1.8"/><path d="M150 12 V54" stroke="#b39b63" stroke-width="1.2"/><path d="M132 62 Q150 54 168 62" stroke="#5b4632" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="146.5" y="62" width="7" height="16" rx="2" fill="#5b4632"/><circle cx="150" cy="83" r="4.5" fill="#a33b2e"/><path d="M150 87 q-3 10 -7 14 M150 87 q3 10 7 14" stroke="#a33b2e" stroke-width="1.6" fill="none"/></g></svg>
     <p class="story">入堂第${dayX}日。${esc(p.name)}，${esc(S.realm)}。<br>今日，先修行，还是先问剑？</p>
-    ${S.offlinePreview.exp > 0 ? `<div class="banner">洞府静修道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}，在下方每日补给处领取。</div>` : ''}
     <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
     <button data-go="arena" style="width:100%;border:none">去论剑台 →</button>
     ${isNew ? '<p class="muted">新手：吐纳升境 → 加点 → 论剑赢材料炼剑。</p>' : ''}
-    <div class="card"><h2>每日补给 · 入堂第${dayX}日</h2><div class="grid2">
+    <div class="card"><h2>每日补给</h2><div class="grid2">
       <button id="supplyNoon" ${st.supplyClaimed.noon || !S.supplyWindow.noon || overflowFull ? 'disabled' : ''}>${noonBtn}</button>
       <button id="supplyNight" ${st.supplyClaimed.night || !S.supplyWindow.night || overflowFull ? 'disabled' : ''}>${nightBtn}</button></div>
       ${st.current >= cfg.constants.STAMINA_MAX && !overflowFull ? '<div class="muted" style="margin-top:8px">心神已满，补给领了会溢出保存，上限二百，不浪费。</div>' : ''}
