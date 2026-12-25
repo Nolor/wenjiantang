@@ -45,9 +45,14 @@
 <div class="row"><b style="font-size:19px">${esc(p.name)}</b><span class="muted">${esc(S.realm)} · 入江湖第${dayX}日</span></div>
 <div class="bar" style="height:9px"><i style="width:${S.expNeed ? Math.min(100, p.exp / S.expNeed * 100) : 100}%"></i></div>
 <p class="muted" style="margin:2px 0 14px">${S.expNeed ? `道行 ${p.exp}/${S.expNeed}` : '已炼虚圆满'} · 今日先修行，还是先问剑？</p>
+    ${p.level < 5 ? `<div class="card"><h2>新手之路</h2>${[
+['打坐吐纳升境界', S.save.counters.cultivateToday > 0 || p.level > 1, 'cultivate'],
+['升级后去角色页加点', p.level > 1 && p.potentialPoints === 0, 'character'],
+['去论剑台打一场赢材料', a.wins + a.losses > 0, 'arena'],
+['材料够了去炼器坊铸剑', (p.materials.iron ?? 0) >= 10, 'forge']].map(([t, done, go], i, arr) => { const cur = !done && arr.slice(0, i).every(x => x[1]); return `<div class="row" style="padding:7px 0"><span style="${done ? 'color:#6B7B3C' : cur ? 'font-weight:700' : 'color:#9C8B7A'}">${done ? '✓' : i + 1} ${t}</span>${cur ? `<button class="small primary" data-go="${go}">去做</button>` : ''}</div>`; }).join('')}<div class="muted">心神是行动力，吐纳和论剑都要花；道行满了升境界。</div></div>` : ''}
     <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
     <button data-go="arena" style="width:100%;border:none">去论剑台 →</button>
-    ${isNew ? '<p class="muted">新手：吐纳升境 → 加点 → 论剑赢材料炼剑。</p>' : ''}
+    
     <div class="card"><h2>每日补给</h2><div class="grid2">
       <button id="supplyNoon" ${st.supplyClaimed.noon || !S.supplyWindow.noon || overflowFull ? 'disabled' : ''}>${noonBtn}</button>
       <button id="supplyNight" ${st.supplyClaimed.night || !S.supplyWindow.night || overflowFull ? 'disabled' : ''}>${nightBtn}</button></div>
@@ -68,7 +73,7 @@
       : gain > remain ? `本层还差道行${remain}，这次预计加${gain}，超出部分自动带入下一层，一点不浪费。`
       : `这次预计道行加${gain}，吐纳后本层道行 ${p.exp + gain} / ${S.expNeed}。`;
     const fullIn = st.current >= cfg.constants.STAMINA_MAX ? '心神已满' : `心神恢复满还需约${(cfg.constants.STAMINA_MAX - st.current) * 10}分钟`;
-    return `${header()}
+    return `${header()}<p class="muted" style="margin:4px 0 10px">这页打坐吐纳：花心神换道行，升境界。</p>
     ${p.potentialPoints > 0 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点资质点，去加点 →</button>` : ''}
     <img src="/cultivate.webp" alt="闭关参悟" style="width:100%;border-radius:6px"><p class="story">盘膝坐下，呼吸渐缓。<br>灵气自百会而入，走完一周天。</p><div class="card">
       <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
@@ -105,7 +110,7 @@
     const revenge = a.revengeList.length ? `<div class="card"><h2>因果簿</h2>${a.revengeList.map(r => `<div class="row"><span>${esc(r.name || '道友')} 曾胜你镜像</span><button class="small" data-challenge="${esc(r.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>复仇（耗心神十）</button></div>`).join('')}<div class="muted">复仇胜额外剑望加五；被挑战的镜像不扣任何东西。</div></div>` : '';
     const reports = a.reports.slice(0, 8).map((r, i) => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><button class="small" data-report="${i}">看战报</button></div>`).join('');
     const rankHtml = rank ? `<div class="card"><h2>论剑榜</h2>${rank.slice(0, 20).map((r, i) => `<div class="stat"><span>第${i + 1}名 ${esc(r.name)}${r.code ? ' · ' + r.code : ''}<div class="muted">${esc(r.realm || '')} ${r.level}级${r.title ? ' · ' + esc(r.title) : ''} · ${r.wins}胜</div></span><span>剑望 ${r.reputation}</span></div>`).join('') || '<div class="muted">榜上暂无他人</div>'}</div>` : '';
-    return `${header()}${p.potentialPoints >= 5 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点资质点，先加点再打 →</button>` : ''}<div class="card"><img src="/arena.webp" alt="论剑台" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">论剑台</h2>
+    return `${header()}<p class="muted" style="margin:4px 0 10px">这页打架：赢材料和剑望，输也有保底。</p>${p.potentialPoints >= 5 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点资质点，先加点再打 →</button>` : ''}<div class="card"><img src="/arena.webp" alt="论剑台" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">论剑台</h2>
       <div class="stat"><span>剑望</span><span>${p.reputation}</span></div>
       <div class="stat"><span>今日排位</span><span>${a.challengesToday} / ${cfg.constants.RANKED_FREE_PER_DAY} 场</span></div>
       <div class="stat"><span>战绩</span><span>${a.wins} 胜 ${a.losses} 负</span></div>
@@ -161,7 +166,7 @@
         ${eq.affixes.length ? `<div class="muted">器纹：${affixText(eq)}</div>` : ''}</div>${action}</div>`;
       }).join('') : '<div class="card muted">还没有装备，先去论剑赢些材料，炼第一把剑。</div>';
     }
-    return `${header()}<div class="card"><img src="/forge.webp" alt="炼器坊" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">炼器坊</h2>
+    return `${header()}<p class="muted" style="margin:4px 0 10px">这页铸剑强化：材料从论剑来。</p><div class="card"><img src="/forge.webp" alt="炼器坊" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">炼器坊</h2>
       <div class="muted">材料只产自论剑台，胜场掉落、败场保底精铁一。</div>
       <div class="stat"><span>材料</span><span>${Object.entries(p.materials).map(([k, v]) => cfg.materialNames[k] + ' ' + v).join(' · ')}</span></div>
       <button data-go="arena" style="margin-top:8px">去论剑赢材料（耗心神十）</button></div>
@@ -188,7 +193,7 @@
         ${unlocked ? `<button class="small" data-pickskill="${s.id}" ${equippedHere ? 'disabled' : ''}>${equippedHere ? '已装备' : '装备'}</button>` : s.unlock.reputation ? `<button class="small" data-unlock="${s.id}" ${p.reputation >= s.unlock.reputation ? '' : 'disabled'}>${p.reputation >= s.unlock.reputation ? cond : `剑望${p.reputation}/${s.unlock.reputation}，还差${s.unlock.reputation - p.reputation}`}</button>` : `<span class="muted">${cond}</span>`}</div>`;
       }).join('')}<div class="grid2"><button class="small" data-pickskill="">卸下此栏</button><button class="small" id="closePicker">收起</button></div></div>` : '';
     const equips = p.inventory.filter(e => e.equipped).map(eq => `<div class="stat ${eq.durability <= 0 ? 'dead' : ''}"><span class="q-${eq.quality}">${equipName(eq)}</span><span>${eq.enhanceLevel ? cnNum[eq.enhanceLevel] + '重 · ' : ''}器蕴 ${eq.durability}/${eq.maxDurability}${eq.durability <= 0 ? ' · 属性失效，去炼器温养' : ''}</span></div>`).join('');
-    return `${header()}<div class="card"><h2>五维与资质点</h2>
+    return `${header()}<p class="muted" style="margin:4px 0 10px">这页加点选功法：决定你打架强不强。</p><div class="card"><h2>五维与资质点</h2>
       <div class="muted">资质点剩余 ${p.potentialPoints - pendingTotal} 点${pendingTotal ? `（待保存 ${pendingTotal} 点）` : ''}</div>${stats}
       <div class="grid2" style="margin-top:10px"><button class="primary" id="saveAlloc" ${pendingTotal ? '' : 'disabled'}>${pendingTotal ? `保存加点（${pendingTotal}点）` : '保存加点'}</button>
       <button id="resetStats" ${p.resetCountToday ? 'disabled' : ''}>${p.resetCountToday ? '今日已重塑根骨' : '重塑根骨（免费）'}</button></div></div>
@@ -210,7 +215,7 @@
       return `<div class="stat"><span><b>${q.name}</b> <span class="muted">${Math.min(q.progress, q.target)}/${q.target} · 奖励${matText(q.reward)}${q.done || q.claimed ? '' : ' · ' + how[0]}</span></span>
       ${q.claimed ? '<span class="muted">已领取</span>' : q.done ? `<button class="small primary" data-claim="${q.id}">领取</button>` : `<button class="small" data-go="${how[1]}">去做</button>`}</div>`;
     }).join('')}</div>`;
-    return `${header()}${list(quests.daily, '修行课业（每日）')}${list(quests.weekly, '宗门功课（每周）')}
+    return `${header()}<p class="muted" style="margin:4px 0 10px">这页做任务领奖励，每天刷新。</p>${list(quests.daily, '修行课业（每日）')}${list(quests.weekly, '宗门功课（每周）')}
     <div class="card muted">周日晚十点大比结算，跨天奖励作废。</div>`;
   }
   let lastFocus = null;
