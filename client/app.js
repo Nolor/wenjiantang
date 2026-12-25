@@ -47,11 +47,11 @@
     <div class="card"><h2>每日补给</h2><div class="grid2">
       <button id="supplyNoon" ${st.supplyClaimed.noon || !S.supplyWindow.noon || overflowFull ? 'disabled' : ''}>${noonBtn}</button>
       <button id="supplyNight" ${st.supplyClaimed.night || !S.supplyWindow.night || overflowFull ? 'disabled' : ''}>${nightBtn}</button></div>
-      ${st.current >= cfg.constants.STAMINA_MAX && !overflowFull ? '<div class="muted" style="margin-top:8px">心神已满，补给领了会溢出保存，上限二百，不浪费。</div>' : ''}
-      ${S.offlinePreview.exp > 0 ? `<div class="row" style="margin-top:12px"><span>洞府静修：道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}</span><button class="small primary" id="offlineBtn">领取</button></div>` : '<div class="muted" style="margin-top:10px">洞府静修中，离线也会积累道行（上限十二小时）</div>'}
+      ${st.current >= cfg.constants.STAMINA_MAX && !overflowFull ? '<div class="muted" style="margin-top:8px">心神已满，补给溢出保存（上限二百）。</div>' : ''}
+      ${S.offlinePreview.exp > 0 ? `<div class="row" style="margin-top:12px"><span>洞府静修：道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}</span><button class="small primary" id="offlineBtn">领取</button></div>` : '<div class="muted" style="margin-top:10px">离线积累道行，上限十二小时。</div>'}
     </div>
     <div class="card"><h2>论剑实录（与你相关）</h2>
-      ${myReports || '<div class="muted">暂无与你相关的论剑记录。去论剑台打第一场，胜负会记在这里。</div>'}
+      ${myReports || '<div class="muted">暂无记录，去打第一场。</div>'}
     </div>`;
   }
   function viewCultivate() {
@@ -69,7 +69,7 @@
     <img src="/cultivate.webp" alt="闭关参悟" style="width:100%;border-radius:6px"><p class="story">盘膝坐下，呼吸渐缓。<br>灵气自百会而入，走完一周天。</p><div class="card">
       <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
       <div class="bar exp"><i style="width:${pct}%"></i></div>
-      <p class="muted">打坐吐纳一次耗心神二十。${gainNote}吐纳只产道行，材料要去论剑台赢。</p>
+      <p class="muted">打坐吐纳一次耗心神二十。${gainNote}材料去论剑台赢。</p>
       <button class="primary bigbtn" id="cultivateBtn" style="width:100%" ${st.current < 20 ? 'disabled' : ''}>${st.current < 20 ? `心神不足，还差${20 - st.current}点，约${(20 - st.current) * 10}分钟恢复` : '打坐吐纳（耗心神二十）'}</button>
     </div>
     <div class="card"><h2>今日修行</h2>
@@ -83,7 +83,7 @@
         <button class="bigbtn" data-go="arena">论剑赢材料</button>
         <button class="bigbtn" data-go="forge">炼器坊</button>
       </div>
-      <div class="muted" style="margin-top:10px">心神在吐纳和论剑之间取舍：吐纳稳升境界，论剑赢材料、剑望和排名。</div>
+      <div class="muted" style="margin-top:10px">吐纳升境，论剑赢材料。</div>
     </div>`;
   }
   function viewArena() {
