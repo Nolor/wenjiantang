@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>问剑堂</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="toast"></div>
+<main id="app"><p style="text-align:center;padding:40px">正在进入问剑堂…</p></main>
+<nav class="tabs"><div>
+<button data-tab="home" class="on">主城</button><button data-tab="cultivate">参悟</button><button data-tab="arena">论剑</button><button data-tab="forge">炼器</button><button data-tab="character">角色</button><button data-tab="quests">课业</button>
+</div></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script src="/app.js"></script>
+<script type="module">
+// 服务端版适配层：意图走接口，结算全在服务端。正式版登录换微信/抖音授权。
+const cfg = await (await fetch('/config')).json();
+let token = localStorage.getItem('wjt_token') || '';
+let code = localStorage.getItem('wjt_code');
+if (!code) { code = 'dev_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('wjt_code', code); }
+const routes = {
+  offlineSettle: ['POST', '/offline/settle'], claimSupply: ['POST', '/stamina/claim-supply'], usePill: ['POST', '/stamina/use-pill'],
+  cultivate: ['POST', '/cultivate'], allocate: ['POST', '/stats/allocate'], resetStats: ['POST', '/stats/reset'],
+  equipSkill: ['POST', '/skills/equip'], unlockSkill: ['POST', '/skills/unlock'],
+  challenge: ['POST', '/arena/challenge'], rank: ['GET', '/arena/rank'],
+  craft: ['POST', '/forge/craft'], enhance: ['POST', '/forge/enhance'], repair: ['POST', '/forge/repair'], dismantle: ['POST', '/forge/dismantle'],
+  equipItem: ['POST', '/equip/equip'], unequipItem: ['POST', '/equip/unequip'],
+  quests: ['GET', '/quests'], claimQuest: ['POST', '/quests/claim'],
+};
+async function adapter(action, payload) {
+  if (action === 'login') {
+    const r = await fetch('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ platform: 'wx', code, name: localStorage.getItem('wjt_name') || (() => { const n = prompt('给自己起个道号（论剑榜上显示）', ''); const v = (n || '无名剑修').slice(0, 12); localStorage.setItem('wjt_name', v); return v; })() }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || '进入失败');
+    token = data.token; localStorage.setItem('wjt_token', token);
+    return data;
+  }
+  if (action === 'matchList') {
+    const r = await fetch('/arena/match-list' + (payload.refresh ? '?refresh=1' : ''), { headers: { Authorization: 'Bearer ' + token } });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || '匹配失败');
+    return data;
+  }
+  const [method, path] = routes[action];
+  const r = await fetch(path, {
+    method,
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+    body: method === 'POST' ? JSON.stringify({ ...payload, requestId: Date.now() + '_' + Math.random().toString(36).slice(2) }) : undefined,
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || '操作失败');
+  return data;
+}
+window.WJT_START(adapter, cfg);
+</script>
+</body>
+</html>

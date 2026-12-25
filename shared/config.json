@@ -1,0 +1,1109 @@
+{
+ "affixPool": [
+  {
+   "max": 6,
+   "min": 2,
+   "name": "庚金纹",
+   "type": "atk",
+   "weight": 20
+  },
+  {
+   "max": 60,
+   "min": 20,
+   "name": "青木纹",
+   "type": "hp",
+   "weight": 20
+  },
+  {
+   "max": 5,
+   "min": 2,
+   "name": "玄武纹",
+   "type": "def",
+   "weight": 15
+  },
+  {
+   "max": 3,
+   "min": 1,
+   "name": "巽风纹",
+   "type": "spd",
+   "weight": 15
+  },
+  {
+   "max": 30,
+   "min": 10,
+   "name": "聚灵纹",
+   "type": "mp",
+   "weight": 15
+  },
+  {
+   "float": true,
+   "max": 0.04,
+   "min": 0.02,
+   "name": "破甲纹",
+   "type": "crit",
+   "weight": 10
+  },
+  {
+   "max": 2,
+   "min": 1,
+   "name": "悟道纹",
+   "type": "stat_random",
+   "weight": 5
+  }
+ ],
+ "arenaTiers": {
+  "elite": {
+   "coef": 1.15,
+   "enhance": [
+    4,
+    6
+   ],
+   "name": "精英",
+   "qualities": [
+    "blue",
+    "purple"
+   ],
+   "repRange": [
+    800,
+    2000
+   ],
+   "skillCount": 4
+  },
+  "normal": {
+   "coef": 1.05,
+   "enhance": [
+    2,
+    4
+   ],
+   "name": "普通",
+   "qualities": [
+    "green",
+    "blue"
+   ],
+   "repRange": [
+    200,
+    800
+   ],
+   "skillCount": 3
+  },
+  "novice": {
+   "coef": 0.85,
+   "enhance": [
+    0,
+    2
+   ],
+   "name": "新手",
+   "qualities": [
+    "white",
+    "green"
+   ],
+   "repRange": [
+    0,
+    200
+   ],
+   "skillCount": 2
+  },
+  "season": {
+   "coef": 1.2,
+   "enhance": [
+    6,
+    8
+   ],
+   "name": "赛季",
+   "qualities": [
+    "purple"
+   ],
+   "repRange": [
+    2000,
+    999999
+   ],
+   "skillCount": 4
+  }
+ },
+ "balanceVersion": "1.0.0",
+ "battleVersion": 1,
+ "breakthroughText": {
+  "11": "金丹初成，寿元渐增",
+  "16": "元婴出窍，神通自生",
+  "21": "化神之境，神识如海",
+  "26": "炼虚合道，剑意通玄",
+  "30": "炼虚圆满，此界剑道魁首",
+  "6": "筑基成功！脱去凡胎"
+ },
+ "constants": {
+  "AFFIX_CLEAR_CHANCE": 0.25,
+  "ARENA_MAX_ROUNDS": 20,
+  "COST_ARENA": 10,
+  "COST_CULTIVATE": 20,
+  "CRIT_BASE": 0.05,
+  "CRIT_MULT": 1.5,
+  "CULTIVATE_BASE_A": 50,
+  "CULTIVATE_BASE_B": 30,
+  "CULTIVATE_WIT_FACTOR": 0.003,
+  "DAILY_RESET_HOUR": 5,
+  "DISMANTLE_RATE": 0.3,
+  "ENHANCE_PER_LEVEL": 0.08,
+  "EXP_COEF": 80,
+  "EXP_POW": 1.4,
+  "LEVEL_CAP": 30,
+  "MP_REGEN_ON_NORMAL": 15,
+  "OFFLINE_CAP_MIN": 720,
+  "OFFLINE_RATE": 2,
+  "OFFLINE_WIT_FACTOR": 0.005,
+  "PILL_STAMINA": 20,
+  "PITY_BONUS": 0.15,
+  "PITY_THRESHOLD": 3,
+  "POINTS_PER_LEVEL": 5,
+  "RANKED_FREE_PER_DAY": 5,
+  "RESET_FREE_PER_DAY": 1,
+  "SAME_OPPONENT_PER_DAY": 3,
+  "SKILL_SLOT_UNLOCK_LEVELS": [
+   1,
+   5,
+   10,
+   15
+  ],
+  "STAMINA_MAX": 120,
+  "STAMINA_OVERFLOW_MAX": 200,
+  "STAMINA_REGEN_MS": 600000,
+  "SUPPLY_NIGHT": 30,
+  "SUPPLY_NOON": 30
+ },
+ "dailyQuests": [
+  {
+   "counter": "cultivate",
+   "id": "DQ1",
+   "name": "勤修不辍",
+   "reward": {
+    "iron": 5
+   },
+   "target": 3
+  },
+  {
+   "counter": "arena",
+   "id": "DQ2",
+   "name": "以剑会友",
+   "reward": {
+    "iron": 5,
+    "reputation": 20
+   },
+   "target": 3
+  },
+  {
+   "counter": "forge",
+   "id": "DQ3",
+   "name": "百炼成器",
+   "reward": {
+    "coldIron": 1
+   },
+   "target": 1
+  },
+  {
+   "counter": "allDaily",
+   "id": "DQ4",
+   "name": "全部完成",
+   "reward": {
+    "pill": 1
+   },
+   "target": 3
+  }
+ ],
+ "derivedNames": {
+  "atk": "攻伐",
+  "def": "护体",
+  "hp": "气血",
+  "mp": "灵力",
+  "spd": "遁速"
+ },
+ "drops": {
+  "elite": {
+   "coldIron": {
+    "chance": 0.4,
+    "count": [
+     1,
+     2
+    ]
+   },
+   "darkIron": {
+    "chance": 0.12,
+    "count": [
+     1,
+     1
+    ]
+   },
+   "iron": [
+    3,
+    5
+   ],
+   "jade": {
+    "chance": 0.15,
+    "count": [
+     1,
+     1
+    ]
+   },
+   "reputation": 15,
+   "upsetBonus": 5
+  },
+  "normal": {
+   "coldIron": {
+    "chance": 0.25,
+    "count": [
+     1,
+     1
+    ]
+   },
+   "darkIron": {
+    "chance": 0.05,
+    "count": [
+     1,
+     1
+    ]
+   },
+   "iron": [
+    2,
+    4
+   ],
+   "jade": {
+    "chance": 0.1,
+    "count": [
+     1,
+     1
+    ]
+   },
+   "reputation": 15
+  },
+  "novice": {
+   "coldIron": {
+    "chance": 0.1,
+    "count": [
+     1,
+     1
+    ]
+   },
+   "iron": [
+    2,
+    3
+   ],
+   "jade": {
+    "chance": 0.05,
+    "count": [
+     1,
+     1
+    ]
+   },
+   "reputation": 15
+  },
+  "season": {
+   "coldIron": {
+    "chance": 0.6,
+    "count": [
+     1,
+     2
+    ]
+   },
+   "darkIron": {
+    "chance": 0.25,
+    "count": [
+     1,
+     1
+    ]
+   },
+   "iron": [
+    4,
+    6
+   ],
+   "jade": {
+    "chance": 0.2,
+    "count": [
+     1,
+     2
+    ]
+   },
+   "reputation": 15,
+   "upsetBonus": 5
+  }
+ },
+ "enhanceTable": [
+  null,
+  {
+   "cost": {
+    "iron": 2
+   },
+   "rate": 1.0
+  },
+  {
+   "cost": {
+    "iron": 4
+   },
+   "rate": 1.0
+  },
+  {
+   "cost": {
+    "iron": 6
+   },
+   "rate": 0.95
+  },
+  {
+   "cost": {
+    "iron": 8
+   },
+   "rate": 0.9
+  },
+  {
+   "cost": {
+    "coldIron": 1,
+    "iron": 10
+   },
+   "rate": 0.8
+  },
+  {
+   "cost": {
+    "coldIron": 1,
+    "iron": 12
+   },
+   "rate": 0.7
+  },
+  {
+   "cost": {
+    "coldIron": 2,
+    "iron": 14
+   },
+   "rate": 0.7
+  },
+  {
+   "cost": {
+    "coldIron": 2,
+    "darkIron": 1,
+    "iron": 16
+   },
+   "rate": 0.6
+  },
+  {
+   "cost": {
+    "coldIron": 3,
+    "darkIron": 1,
+    "iron": 18
+   },
+   "rate": 0.5
+  },
+  {
+   "cost": {
+    "coldIron": 4,
+    "darkIron": 2,
+    "iron": 20
+   },
+   "rate": 0.4
+  }
+ ],
+ "equipment": [
+  {
+   "durability": 30,
+   "id": "W01",
+   "name": "青钢剑",
+   "quality": "white",
+   "recipe": {
+    "iron": 5
+   },
+   "slot": "weapon",
+   "stats": {
+    "atk": 8
+   }
+  },
+  {
+   "durability": 40,
+   "id": "W02",
+   "name": "柳叶飞刀",
+   "quality": "green",
+   "recipe": {
+    "iron": 12
+   },
+   "slot": "weapon",
+   "stats": {
+    "atk": 14
+   }
+  },
+  {
+   "durability": 40,
+   "id": "W03",
+   "name": "青锋剑",
+   "quality": "green",
+   "recipe": {
+    "iron": 15
+   },
+   "slot": "weapon",
+   "stats": {
+    "atk": 16
+   }
+  },
+  {
+   "durability": 50,
+   "id": "W04",
+   "name": "寒渊剑",
+   "quality": "blue",
+   "recipe": {
+    "coldIron": 5,
+    "iron": 25
+   },
+   "slot": "weapon",
+   "stats": {
+    "atk": 26
+   }
+  },
+  {
+   "durability": 50,
+   "id": "W05",
+   "name": "开山斧",
+   "quality": "blue",
+   "recipe": {
+    "coldIron": 6,
+    "iron": 30
+   },
+   "slot": "weapon",
+   "stats": {
+    "atk": 30,
+    "spd": -2
+   }
+  },
+  {
+   "durability": 60,
+   "id": "W06",
+   "name": "紫霄剑",
+   "quality": "purple",
+   "recipe": {
+    "coldIron": 15,
+    "darkIron": 3,
+    "iron": 60
+   },
+   "slot": "weapon",
+   "stats": {
+    "atk": 42
+   }
+  },
+  {
+   "durability": 60,
+   "id": "W07",
+   "name": "伏龙棍",
+   "quality": "purple",
+   "recipe": {
+    "coldIron": 12,
+    "darkIron": 4,
+    "iron": 60
+   },
+   "slot": "weapon",
+   "stats": {
+    "atk": 38,
+    "hp": 60
+   }
+  },
+  {
+   "durability": 30,
+   "id": "A01",
+   "name": "粗布道袍",
+   "quality": "white",
+   "recipe": {
+    "iron": 5
+   },
+   "slot": "armor",
+   "stats": {
+    "def": 4,
+    "hp": 20
+   }
+  },
+  {
+   "durability": 40,
+   "id": "A02",
+   "name": "兽皮甲",
+   "quality": "green",
+   "recipe": {
+    "iron": 12
+   },
+   "slot": "armor",
+   "stats": {
+    "def": 8,
+    "hp": 40
+   }
+  },
+  {
+   "durability": 50,
+   "id": "A03",
+   "name": "锁子灵甲",
+   "quality": "blue",
+   "recipe": {
+    "coldIron": 5,
+    "iron": 25
+   },
+   "slot": "armor",
+   "stats": {
+    "def": 14,
+    "hp": 80
+   }
+  },
+  {
+   "durability": 50,
+   "id": "A04",
+   "name": "软猬灵甲",
+   "quality": "blue",
+   "recipe": {
+    "coldIron": 6,
+    "iron": 22
+   },
+   "slot": "armor",
+   "stats": {
+    "def": 12,
+    "hp": 60
+   }
+  },
+  {
+   "durability": 60,
+   "id": "A05",
+   "name": "玄武重甲",
+   "quality": "purple",
+   "recipe": {
+    "coldIron": 15,
+    "darkIron": 3,
+    "iron": 60
+   },
+   "slot": "armor",
+   "stats": {
+    "def": 22,
+    "hp": 150
+   }
+  },
+  {
+   "durability": 60,
+   "id": "A06",
+   "name": "霓羽仙衣",
+   "quality": "purple",
+   "recipe": {
+    "coldIron": 12,
+    "darkIron": 4,
+    "iron": 50
+   },
+   "slot": "armor",
+   "stats": {
+    "def": 16,
+    "hp": 100,
+    "spd": 4
+   }
+  },
+  {
+   "durability": 30,
+   "id": "B01",
+   "name": "草履",
+   "quality": "white",
+   "recipe": {
+    "iron": 4
+   },
+   "slot": "shoes",
+   "stats": {
+    "spd": 2
+   }
+  },
+  {
+   "durability": 40,
+   "id": "B02",
+   "name": "疾风靴",
+   "quality": "green",
+   "recipe": {
+    "iron": 10
+   },
+   "slot": "shoes",
+   "stats": {
+    "spd": 4
+   }
+  },
+  {
+   "durability": 50,
+   "id": "B03",
+   "name": "踏云靴",
+   "quality": "blue",
+   "recipe": {
+    "coldIron": 4,
+    "iron": 20
+   },
+   "slot": "shoes",
+   "stats": {
+    "spd": 7
+   }
+  },
+  {
+   "durability": 60,
+   "id": "B04",
+   "name": "追风履",
+   "quality": "purple",
+   "recipe": {
+    "coldIron": 10,
+    "darkIron": 3,
+    "iron": 45
+   },
+   "slot": "shoes",
+   "stats": {
+    "spd": 10
+   }
+  },
+  {
+   "durability": 60,
+   "id": "B05",
+   "name": "蹑影履",
+   "quality": "purple",
+   "recipe": {
+    "coldIron": 10,
+    "darkIron": 3,
+    "iron": 45
+   },
+   "slot": "shoes",
+   "stats": {
+    "mp": 20,
+    "spd": 8
+   }
+  },
+  {
+   "durability": 30,
+   "id": "C01",
+   "name": "养气木珠",
+   "quality": "white",
+   "recipe": {
+    "jade": 1
+   },
+   "slot": "accessory",
+   "stats": {
+    "hp": 30
+   }
+  },
+  {
+   "durability": 40,
+   "id": "C02",
+   "name": "聚灵玉佩",
+   "quality": "green",
+   "recipe": {
+    "jade": 3
+   },
+   "slot": "accessory",
+   "stats": {
+    "mp": 25
+   }
+  },
+  {
+   "durability": 50,
+   "id": "C03",
+   "name": "凝神玉",
+   "quality": "blue",
+   "recipe": {
+    "coldIron": 3,
+    "jade": 6
+   },
+   "slot": "accessory",
+   "stats": {
+    "mp": 50,
+    "wit": 3
+   }
+  },
+  {
+   "durability": 60,
+   "id": "C04",
+   "name": "龙纹古佩",
+   "quality": "purple",
+   "recipe": {
+    "darkIron": 2,
+    "jade": 12
+   },
+   "slot": "accessory",
+   "stats": {
+    "hp": 80,
+    "mp": 40
+   }
+  },
+  {
+   "durability": 60,
+   "id": "C05",
+   "name": "血玉坠",
+   "quality": "purple",
+   "recipe": {
+    "darkIron": 2,
+    "jade": 12
+   },
+   "slot": "accessory",
+   "stats": {
+    "atk": 10,
+    "hp": 60
+   }
+  }
+ ],
+ "materialNames": {
+  "coldIron": "寒髓",
+  "darkIron": "星砂",
+  "iron": "精铁",
+  "jade": "灵石"
+ },
+ "npcNames": [
+  "青衫客",
+  "白衣剑修",
+  "山外山人",
+  "听雨客",
+  "归尘子",
+  "临渊客",
+  "拾剑人",
+  "望月客",
+  "寒江客",
+  "松下客",
+  "无名剑修",
+  "踏雪客"
+ ],
+ "qualityAffixCount": {
+  "blue": 2,
+  "green": 1,
+  "purple": 3,
+  "white": 0
+ },
+ "qualityNames": {
+  "blue": "灵器",
+  "green": "法器",
+  "purple": "法宝",
+  "white": "凡器"
+ },
+ "realms": [
+  {
+   "max": 5,
+   "min": 1,
+   "name": "炼气期"
+  },
+  {
+   "max": 10,
+   "min": 6,
+   "name": "筑基期"
+  },
+  {
+   "max": 15,
+   "min": 11,
+   "name": "金丹期"
+  },
+  {
+   "max": 20,
+   "min": 16,
+   "name": "元婴期"
+  },
+  {
+   "max": 25,
+   "min": 21,
+   "name": "化神期"
+  },
+  {
+   "max": 30,
+   "min": 26,
+   "name": "炼虚期"
+  }
+ ],
+ "repairCost": {
+  "blue": {
+   "coldIron": 2,
+   "iron": 15
+  },
+  "green": {
+   "iron": 10
+  },
+  "purple": {
+   "coldIron": 5,
+   "iron": 25
+  },
+  "white": {
+   "iron": 5
+  }
+ },
+ "saveVersion": 1,
+ "skills": [
+  {
+   "aiPriority": 80,
+   "desc": "催动庚金剑气，剑光破云",
+   "duration": 0,
+   "gradeTag": "玄阶",
+   "id": "S01",
+   "mpCost": 20,
+   "multiplier": 1.8,
+   "name": "庚金剑气",
+   "type": "attack",
+   "unlock": {
+    "level": 1
+   }
+  },
+  {
+   "aiPriority": 75,
+   "controlKind": "attackBan",
+   "desc": "缚灵咒落下，对方攻击类功法被封",
+   "duration": 2,
+   "gradeTag": "玄阶",
+   "id": "S02",
+   "mpCost": 25,
+   "multiplier": 0,
+   "name": "缚灵咒",
+   "type": "control",
+   "unlock": {
+    "level": 5
+   }
+  },
+  {
+   "aiPriority": 60,
+   "buffKind": "reflect",
+   "buffValue": 0.5,
+   "desc": "镜返诀护体，所受伤害半数反弹",
+   "duration": 4,
+   "gradeTag": "地阶",
+   "id": "S03",
+   "mpCost": 20,
+   "multiplier": 0,
+   "name": "镜返诀",
+   "type": "buff",
+   "unlock": {
+    "level": 10
+   }
+  },
+  {
+   "aiPriority": 65,
+   "buffKind": "damageReduce",
+   "buffValue": 0.3,
+   "desc": "玄武护体加身，减伤三成",
+   "duration": 3,
+   "gradeTag": "玄阶",
+   "id": "S04",
+   "mpCost": 20,
+   "multiplier": 0,
+   "name": "玄武护体",
+   "type": "buff",
+   "unlock": {
+    "level": 8
+   }
+  },
+  {
+   "aiPriority": 30,
+   "desc": "青木回春，气血回涌",
+   "duration": 0,
+   "gradeTag": "黄阶",
+   "healRate": 0.25,
+   "id": "S05",
+   "mpCost": 25,
+   "multiplier": 0,
+   "name": "青木回春术",
+   "type": "heal",
+   "unlock": {
+    "level": 3
+   }
+  },
+  {
+   "aiPriority": 0,
+   "desc": "冰心诀运转，控制尽解",
+   "duration": 1,
+   "gradeTag": "黄阶",
+   "id": "S06",
+   "mpCost": 15,
+   "multiplier": 0,
+   "name": "冰心诀",
+   "specialKind": "cleanse",
+   "type": "special",
+   "unlock": {
+    "reputation": 300
+   }
+  },
+  {
+   "aiPriority": 70,
+   "desc": "御剑突袭，后发先至",
+   "duration": 0,
+   "firstStrike": true,
+   "gradeTag": "玄阶",
+   "id": "S07",
+   "mpCost": 15,
+   "multiplier": 1.2,
+   "name": "御剑突袭",
+   "type": "attack",
+   "unlock": {
+    "level": 6
+   }
+  },
+  {
+   "aiPriority": 85,
+   "desc": "开山古印压下，无视三成护体",
+   "duration": 0,
+   "gradeTag": "地阶",
+   "id": "S08",
+   "ignoreDefRate": 0.3,
+   "mpCost": 30,
+   "multiplier": 2.4,
+   "name": "开山古印",
+   "type": "attack",
+   "unlock": {
+    "reputation": 500
+   }
+  },
+  {
+   "aiPriority": 60,
+   "controlKind": "slow",
+   "desc": "定身咒缠身，对方遁速大减",
+   "duration": 2,
+   "gradeTag": "玄阶",
+   "id": "S09",
+   "mpCost": 20,
+   "multiplier": 0,
+   "name": "定身咒",
+   "type": "control",
+   "unlock": {
+    "level": 12
+   }
+  },
+  {
+   "aiPriority": 75,
+   "desc": "纳灵掌拍出，灵力回流",
+   "duration": 0,
+   "gradeTag": "地阶",
+   "id": "S10",
+   "mpCost": 25,
+   "mpStealCap": 30,
+   "mpStealRate": 0.5,
+   "multiplier": 1.3,
+   "name": "纳灵掌",
+   "type": "attack",
+   "unlock": {
+    "reputation": 400
+   }
+  },
+  {
+   "aiPriority": 55,
+   "buffKind": "defUp",
+   "buffValue": 0.4,
+   "desc": "磐石护体，护体大增",
+   "duration": 3,
+   "gradeTag": "黄阶",
+   "id": "S11",
+   "mpCost": 15,
+   "multiplier": 0,
+   "name": "磐石护体诀",
+   "type": "buff",
+   "unlock": {
+    "level": 7
+   }
+  },
+  {
+   "aiPriority": 88,
+   "desc": "燃血秘术，气血化剑",
+   "duration": 0,
+   "gradeTag": "地阶",
+   "hpCostRate": 0.1,
+   "id": "S12",
+   "mpCost": 0,
+   "multiplier": 2.2,
+   "name": "燃血秘术",
+   "specialKind": "bloodBurn",
+   "type": "special",
+   "unlock": {
+    "level": 15
+   }
+  },
+  {
+   "aiPriority": 50,
+   "desc": "凝神吐纳，灵力回满几分",
+   "duration": 0,
+   "gradeTag": "黄阶",
+   "id": "S13",
+   "mpCost": 0,
+   "mpRestore": 40,
+   "multiplier": 0,
+   "name": "凝神吐纳",
+   "type": "heal",
+   "unlock": {
+    "level": 4
+   }
+  },
+  {
+   "aiPriority": 78,
+   "controlKind": "silence",
+   "desc": "封脉截元指点出，对方功法尽封",
+   "duration": 1,
+   "gradeTag": "地阶",
+   "id": "S14",
+   "mpCost": 30,
+   "multiplier": 1.0,
+   "name": "封脉截元指",
+   "type": "control",
+   "unlock": {
+    "reputation": 800
+   }
+  }
+ ],
+ "slotNames": {
+  "accessory": "佩饰",
+  "armor": "衣甲",
+  "shoes": "履靴",
+  "weapon": "兵器"
+ },
+ "statNames": {
+  "agi": "身法",
+  "con": "根骨",
+  "end": "体魄",
+  "str": "剑元",
+  "wit": "悟性"
+ },
+ "weeklyQuests": [
+  {
+   "counter": "arena",
+   "id": "WQ1",
+   "name": "论剑常客",
+   "reward": {
+    "coldIron": 5
+   },
+   "target": 15
+  },
+  {
+   "counter": "rankedWins",
+   "id": "WQ2",
+   "name": "胜者为王",
+   "reward": {
+    "darkIron": 2
+   },
+   "target": 10
+  },
+  {
+   "counter": "cultivate",
+   "id": "WQ3",
+   "name": "闭关修行",
+   "reward": {
+    "iron": 30
+   },
+   "target": 20
+  }
+ ],
+ "weeklyRewards": [
+  {
+   "maxRank": 1,
+   "reward": {
+    "darkIron": 5,
+    "jade": 10
+   },
+   "title": "本届剑首"
+  },
+  {
+   "maxRank": 10,
+   "reward": {
+    "darkIron": 3,
+    "jade": 6
+   }
+  },
+  {
+   "maxRank": 50,
+   "reward": {
+    "coldIron": 8,
+    "jade": 3
+   }
+  },
+  {
+   "maxRank": 200,
+   "reward": {
+    "coldIron": 4,
+    "iron": 30
+   }
+  },
+  {
+   "minArenaWeek": 5,
+   "reward": {
+    "iron": 15
+   }
+  }
+ ]
+}
