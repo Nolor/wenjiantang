@@ -15,7 +15,7 @@ button.small{white-space:nowrap;min-height:44px;padding:6px 12px;font-size:15px}
 .brand{letter-spacing:.32em;font-size:19px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .muted{color:#9C8B7A;font-size:13.5px;line-height:1.65}.num{font-variant-numeric:tabular-nums}
-.bar{height:5px;background:#e2d5b4;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar{height:9px;background:#e2d5b4;border-radius:99px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--red);transition:width .9s cubic-bezier(.2,.9,.2,1)}
 .card{border:none;border-bottom:1px solid var(--line);box-shadow:0 1px 0 #fbf6e8;padding:20px 0;margin:0;background:none}
 .story{font-size:19px;line-height:2.15;border-left:2px solid #C67B5C;padding-left:18px;margin:22px 0}
@@ -57,3 +57,5 @@ img{border-radius:12px;box-shadow:0 6px 20px #B5651D22}
 
 .pill{flex:1;text-align:center;background:#fbf7ec;border:1px solid var(--line);border-radius:99px;padding:7px 0;font-size:14px;font-weight:600;box-shadow:0 2px 6px #B5651D14}
 button.primary{min-height:68px;font-size:21px;border-radius:14px}
+
+.grid2 button{white-space:nowrap;font-size:15px}

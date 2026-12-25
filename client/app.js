@@ -22,7 +22,7 @@
     const p = S.save.player, st = S.save.stamina;
     const pct = Math.min(100, st.current / cfg.constants.STAMINA_MAX * 100);
     const nextIn = st.current >= cfg.constants.STAMINA_MAX ? '已满' : `下一点约${Math.max(1, Math.ceil((600000 - (Date.now() - st.lastTickAt) % 600000) / 60000))}分钟`;
-    return `<div class="topbar"><div class="row" style="font-size:13px;color:#96835f"><span><b>${esc(p.name)}</b> · ${esc(S.realm)}</span><span class="num">心神 ${st.current}/${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '溢出' : ''} · 战力 ${S.derived.powerScore}${p.pills ? ` · 聚神丹×${p.pills}` : ''}</span></div><div class="bar"><i style="width:${pct}%"></i></div>${p.pills ? '<button class="small" id="usePill">服用聚神丹（心神加二十）</button>' : ''}</div>`;
+    return `<div class="topbar"><div class="row" style="font-size:13px;color:#96835f"><span><b>${esc(p.name)}</b> · ${esc(S.realm)}</span><span class="num"><svg class="ic"><use href="#i-heart"/></svg> ${st.current}/${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '溢出' : ''} · 战力 ${S.derived.powerScore}${p.pills ? ` · 聚神丹×${p.pills}` : ''}</span></div><div class="bar"><i style="width:${pct}%"></i></div>${p.pills ? '<button class="small" id="usePill">服用聚神丹（心神加二十）</button>' : ''}</div>`;
   }
   function viewHome() {
     const p = S.save.player, st = S.save.stamina, a = S.save.arena;
@@ -41,7 +41,7 @@
     return `${header()}
     <h1>侠客行</h1><img src="/hero.webp" alt="侠客行" style="width:100%;border-radius:6px;margin:6px 0 4px">
     <div style="display:flex;gap:8px;margin:14px 0">
-<span class="pill">心神 ${st.current}</span><span class="pill">剑望 ${a.reputation ?? p.reputation}</span><span class="pill">精铁 ${p.materials.iron ?? 0}</span><span class="pill">战力 ${S.derived.powerScore}</span></div>
+<span class="pill">心神 ${st.current}</span><span class="pill">剑望 ${a.reputation ?? p.reputation}</span><span class="pill">精铁 ${p.materials.iron ?? 0}</span><span class="pill"><svg class="ic"><use href="#i-power"/></svg> ${S.derived.powerScore}</span></div>
 <div class="row"><b style="font-size:19px">${esc(p.name)}</b><span class="muted">${esc(S.realm)} · 入堂第${dayX}日</span></div>
 <div class="bar" style="height:9px"><i style="width:${S.expNeed ? Math.min(100, p.exp / S.expNeed * 100) : 100}%"></i></div>
 <p class="muted" style="margin:2px 0 14px">${S.expNeed ? `道行 ${p.exp}/${S.expNeed}` : '已炼虚圆满'} · 今日先修行，还是先问剑？</p>
