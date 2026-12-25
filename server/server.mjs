@@ -1,4 +1,4 @@
-// 《问剑堂》服务端：Node 内置 http，零依赖。开发期 JSON 文件存档（计划允许开发期 SQLite，此处更零依赖）。
+// 《侠客行》服务端：Node 内置 http，零依赖。开发期 JSON 文件存档（计划允许开发期 SQLite，此处更零依赖）。
 // 上线前替换：PostgreSQL + 微信/抖音 code2session（需平台 AppID/Secret，等用户拍板，不擅自注册）。
 import http from 'node:http';
 import fs from 'node:fs';
@@ -156,4 +156,4 @@ const server = http.createServer(async (req, res) => {
   }
 });
 const port = Number(process.env.PORT || 3210);
-server.listen(port, () => console.log(`问剑堂服务端已启动 http://localhost:${port} DEV=${DEV}`));
+server.listen(port, () => console.log(`侠客行服务端已启动 http://localhost:${port} DEV=${DEV}`));

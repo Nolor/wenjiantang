@@ -1,4 +1,4 @@
-/* 问剑堂 A 江湖卷轴：文字为主，视觉为辅。米纸、衬线、叙事短句、一屏一焦点。 */
+/* 侠客行 A 江湖卷轴：文字为主，视觉为辅。米纸、衬线、叙事短句、一屏一焦点。 */
 :root{--paper:#F5F0E1;--ink:#3d3226;--sub:#9C8B7A;--line:#D4C4A8;--accent:#B5651D;--red:#C67B5C;--good:#6B7B3C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(ellipse at 50% 0%,#faf5e9,#F5F0E1 65%,#efe6d2);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:16px;line-height:1.7}

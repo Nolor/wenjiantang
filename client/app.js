@@ -1,4 +1,4 @@
-// 《问剑堂》客户端：只提交意图、渲染服务端（或演示版同逻辑层）返回的状态与战报。全中文界面。
+// 《侠客行》客户端：只提交意图、渲染服务端（或演示版同逻辑层）返回的状态与战报。全中文界面。
 (function () {
   let cfg = null, api = null, S = null, tab = 'home', forgeTab = 'craft', opponents = [], quests = null, rank = null, pendingAlloc = {}, selectedSlot = null;
   const $ = (s) => document.querySelector(s);
@@ -39,7 +39,7 @@
     const isNew = p.level === 1 && S.save.counters.cultivateToday === 0 && a.wins + a.losses === 0;
     const primaryGo = p.potentialPoints > 0 && p.level > 1 ? 'character' : 'cultivate';
     return `${header()}
-    <h1>问剑堂</h1><img src="/hero.webp" alt="问剑堂" style="width:100%;border-radius:6px;margin:6px 0 4px">
+    <h1>侠客行</h1><img src="/hero.webp" alt="侠客行" style="width:100%;border-radius:6px;margin:6px 0 4px">
     <p class="story">入堂第${dayX}日。${esc(p.name)}，${esc(S.realm)}。<br>今日，先修行，还是先问剑？</p>
     <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
     <button data-go="arena" style="width:100%;border:none">去论剑台 →</button>
