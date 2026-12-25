@@ -71,7 +71,7 @@ button:active{transform:scale(.97)}
 .tabs svg{transition:transform .18s ease}
 @media (prefers-reduced-motion:reduce){#app,button,.tabs svg{animation:none;transition:none}}
 
-#app img{max-height:190px;object-fit:cover}
+#app img{max-height:150px;object-fit:cover}
 /* tabs3 */
 
 .row{flex-wrap:wrap;gap:4px 10px}.row>*{min-width:0}.hint-good,.hint-even,.hint-hard{white-space:nowrap;flex-shrink:0}
