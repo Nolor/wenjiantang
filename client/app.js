@@ -27,12 +27,20 @@
   }
   function viewHome() {
     const p = S.save.player, st = S.save.stamina, a = S.save.arena;
-    const noonBtn = st.supplyClaimed.noon ? '午间补给已领' : S.supplyWindow.noon ? '领午间补给（心神加三十）' : '午间补给十二点开领';
-    const nightBtn = st.supplyClaimed.night ? '晚间补给已领' : S.supplyWindow.night ? '领晚间补给（心神加三十）' : '晚间补给十八点开领';
+    const overflowFull = st.current >= cfg.constants.STAMINA_OVERFLOW_MAX;
+    const supplyLabel = (slotName, claimed, open, openText) => claimed ? slotName + '补给已领'
+      : !open ? slotName + '补给' + openText + '开领'
+      : overflowFull ? '心神已溢出上限，先消耗再领'
+      : st.current >= cfg.constants.STAMINA_MAX ? `领${slotName}补给（溢出至${Math.min(cfg.constants.STAMINA_OVERFLOW_MAX, st.current + 30)}）`
+      : `领${slotName}补给（心神加三十）`;
+    const noonBtn = supplyLabel('午间', st.supplyClaimed.noon, S.supplyWindow.noon, '十二点');
+    const nightBtn = supplyLabel('晚间', st.supplyClaimed.night, S.supplyWindow.night, '十八点');
+    const myReports = a.reports.slice(0, 3).map(r => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><span>剑望${r.reputationDelta >= 0 ? '加' : '减'}${Math.abs(r.reputationDelta)}</span></div>`).join('');
     return `${header()}
     <div class="card"><h2>每日补给</h2><div class="grid2">
-      <button id="supplyNoon" ${st.supplyClaimed.noon || !S.supplyWindow.noon ? 'disabled' : ''}>${noonBtn}</button>
-      <button id="supplyNight" ${st.supplyClaimed.night || !S.supplyWindow.night ? 'disabled' : ''}>${nightBtn}</button></div>
+      <button id="supplyNoon" ${st.supplyClaimed.noon || !S.supplyWindow.noon || overflowFull ? 'disabled' : ''}>${noonBtn}</button>
+      <button id="supplyNight" ${st.supplyClaimed.night || !S.supplyWindow.night || overflowFull ? 'disabled' : ''}>${nightBtn}</button></div>
+      ${st.current >= cfg.constants.STAMINA_MAX && !overflowFull ? '<div class="muted" style="margin-top:8px">心神已满，补给领了会溢出保存，上限二百，不浪费。</div>' : ''}
       ${S.offlinePreview.exp > 0 ? `<div class="row" style="margin-top:12px"><span>洞府静修：道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}</span><button class="small primary" id="offlineBtn">领取</button></div>` : '<div class="muted" style="margin-top:10px">洞府静修中，离线也会积累道行（上限十二小时）</div>'}
     </div>
     <div class="grid2">
@@ -46,36 +54,65 @@
       <div class="stat"><span>排位论剑</span><span>${a.challengesToday} / ${cfg.constants.RANKED_FREE_PER_DAY} 场（超出为切磋，材料减半）</span></div>
       <div class="stat"><span>剑望</span><span>${p.reputation}</span></div>
       <div class="stat"><span>材料</span><span>${Object.entries(p.materials).map(([k, v]) => cfg.materialNames[k] + ' ' + v).join(' · ')}</span></div>
+    </div>
+    <div class="card"><h2>论剑实录（与你相关）</h2>
+      ${myReports || '<div class="muted">暂无与你相关的论剑记录。去论剑台打第一场，胜负会记在这里。</div>'}
     </div>`;
   }
   function viewCultivate() {
-    const p = S.save.player;
+    const p = S.save.player, st = S.save.stamina;
     const wit = S.derived.effectiveStats.wit;
     const gain = Math.floor((cfg.constants.CULTIVATE_BASE_A + cfg.constants.CULTIVATE_BASE_B * p.level) * (1 + wit * cfg.constants.CULTIVATE_WIT_FACTOR));
     const pct = S.expNeed ? Math.min(100, p.exp / S.expNeed * 100) : 100;
-    return `${header()}<div class="card"><h2>闭关参悟</h2>
-      <div class="row"><span>${esc(S.realm)}</span><span>${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
+    const remain = S.expNeed ? S.expNeed - p.exp : 0;
+    const gainNote = !S.expNeed ? '已炼虚圆满，吐纳不再增加道行。'
+      : gain > remain ? `本层还差道行${remain}，这次预计加${gain}，超出部分自动带入下一层，一点不浪费。`
+      : `这次预计道行加${gain}，吐纳后本层道行 ${p.exp + gain} / ${S.expNeed}。`;
+    const fullIn = st.current >= cfg.constants.STAMINA_MAX ? '心神已满' : `心神恢复满还需约${(cfg.constants.STAMINA_MAX - st.current) * 10}分钟`;
+    return `${header()}
+    ${p.potentialPoints > 0 ? `<div class="card"><b>有 ${p.potentialPoints} 点资质点待分配</b><div class="muted">分配后战力立刻提升，论剑镜像同步更新。</div><button class="primary" data-go="character" style="margin-top:8px;width:100%">去角色页加点（${p.potentialPoints}点）</button></div>` : ''}
+    <div class="card"><h2>闭关参悟</h2>
+      <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
       <div class="bar exp"><i style="width:${pct}%"></i></div>
-      <p class="muted">打坐吐纳一次耗心神二十，预计道行加${gain}（含悟性加成）。吐纳只产道行，材料要去论剑台赢。</p>
-      <button class="primary bigbtn" id="cultivateBtn" style="width:100%" ${S.save.stamina.current < 20 ? 'disabled' : ''}>${S.save.stamina.current < 20 ? '心神耗竭，静养恢复中' : '打坐吐纳（心神减二十）'}</button>
-      <div class="muted" style="margin-top:10px">今日已吐纳 ${S.save.counters.cultivateToday} 次 · 资质点 ${p.potentialPoints} 点待分配</div>
+      <p class="muted">打坐吐纳一次耗心神二十。${gainNote}吐纳只产道行，材料要去论剑台赢。</p>
+      <button class="primary bigbtn" id="cultivateBtn" style="width:100%" ${st.current < 20 ? 'disabled' : ''}>${st.current < 20 ? '心神不足二十，静养恢复中' : '打坐吐纳（耗心神二十）'}</button>
+    </div>
+    <div class="card"><h2>今日修行</h2>
+      <div class="stat"><span>今日已吐纳</span><span>${S.save.counters.cultivateToday} 次</span></div>
+      <div class="stat"><span>当前悟性</span><span>${wit}（越高吐纳道行越多）</span></div>
+      <div class="stat"><span>心神</span><span>${st.current} / ${cfg.constants.STAMINA_MAX} · ${fullIn}</span></div>
+      <div class="stat"><span>洞府静修</span><span>${S.offlinePreview.exp > 0 ? `可领道行${S.offlinePreview.exp}，回主城领取` : '离线积累道行，上限十二小时'}</span></div>
+    </div>
+    <div class="card"><h2>接下来</h2>
+      <div class="grid2">
+        <button class="bigbtn" data-go="arena">论剑赢材料</button>
+        <button class="bigbtn" data-go="forge">炼器坊</button>
+      </div>
+      <div class="muted" style="margin-top:10px">心神在吐纳和论剑之间取舍：吐纳稳升境界，论剑赢材料、剑望和排名。</div>
     </div>`;
   }
   function viewArena() {
     const p = S.save.player, a = S.save.arena;
-    const opp = opponents.map(o => `<div class="card"><div class="row"><div><b>${esc(o.name)}</b> <span class="tag">${cfg.arenaTiers[o.tier].name}档</span>${o.stale ? '<span class="tag">闭关中</span>' : ''}<div class="muted">${o.level}级 · 战力 ${o.powerScore} · 剑望 ${o.reputation}</div></div>
-      <button class="primary" data-challenge="${esc(o.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>挑战</button></div></div>`).join('');
-    const revenge = a.revengeList.length ? `<div class="card"><h2>因果簿</h2>${a.revengeList.map(r => `<div class="row"><span>${esc(r.name || '道友')} 曾胜你镜像</span><button class="small" data-challenge="${esc(r.mirrorId)}">复仇</button></div>`).join('')}<div class="muted">复仇胜额外剑望加五；被挑战的镜像不扣任何东西。</div></div>` : '';
+    const myPower = S.derived.powerScore;
+    const sorted = [...opponents].sort((x, y) => x.powerScore - y.powerScore);
+    const opp = sorted.map((o, i) => {
+      const ratio = o.powerScore / Math.max(1, myPower);
+      const hint = ratio <= 0.9 ? '<span class="hint-good">胜算较高</span>' : ratio <= 1.1 ? '<span class="hint-even">势均力敌</span>' : ratio <= 1.3 ? '<span class="hint-hard">略强于你，谨慎</span>' : '<span class="hint-hard">强敌，新手慎打</span>';
+      return `<div class="card"><div><b>${esc(o.name)}</b> <span class="tag">${o.isReal ? '真人镜像' : '宗门影子'}</span><span class="tag">${cfg.arenaTiers[o.tier].name}档</span>${o.stale ? '<span class="tag">闭关中</span>' : ''}${i === 0 ? '<span class="tag tag-rec">推荐先打</span>' : ''}</div>
+      <div class="row" style="margin-top:6px"><span class="muted num">${o.level}级 · 战力 ${o.powerScore}（你 ${myPower}）· 剑望 ${o.reputation}</span>${hint}</div>
+      <button class="primary" style="width:100%;margin-top:10px" data-challenge="${esc(o.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>挑战（耗心神十）</button></div>`;
+    }).join('');
+    const revenge = a.revengeList.length ? `<div class="card"><h2>因果簿</h2>${a.revengeList.map(r => `<div class="row"><span>${esc(r.name || '道友')} 曾胜你镜像</span><button class="small" data-challenge="${esc(r.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>复仇（耗心神十）</button></div>`).join('')}<div class="muted">复仇胜额外剑望加五；被挑战的镜像不扣任何东西。</div></div>` : '';
     const reports = a.reports.slice(0, 8).map((r, i) => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><button class="small" data-report="${i}">看战报</button></div>`).join('');
     const rankHtml = rank ? `<div class="card"><h2>论剑榜</h2>${rank.slice(0, 20).map((r, i) => `<div class="stat"><span>第${i + 1}名 ${esc(r.name)}${r.title ? ' · ' + esc(r.title) : ''}</span><span>剑望 ${r.reputation}</span></div>`).join('') || '<div class="muted">榜上暂无他人</div>'}</div>` : '';
     return `${header()}${p.potentialPoints >= 5 ? `<div class="card"><b>还有 ${p.potentialPoints} 点资质点没分配</b><div class="muted">没加点去论剑很难赢，先分配再打。</div><button class="primary" data-go="character" style="margin-top:8px">去加点</button></div>` : ''}<div class="card"><h2>论剑台</h2>
       <div class="stat"><span>剑望</span><span>${p.reputation}</span></div>
       <div class="stat"><span>今日排位</span><span>${a.challengesToday} / ${cfg.constants.RANKED_FREE_PER_DAY} 场</span></div>
       <div class="stat"><span>战绩</span><span>${a.wins} 胜 ${a.losses} 负</span></div>
-      <button id="refreshMatch" style="margin-top:8px">换一批对手</button>
+      <button id="refreshMatch" style="margin-top:8px">换一批对手（免费）</button>
       <button id="showRank" style="margin-top:8px">论剑榜</button></div>
       ${opp || '<div class="card muted">正在匹配对手…</div>'}${revenge}
-      <div class="card"><h2>历史战报</h2>${reports || '<div class="muted">还没有论剑记录</div>'}</div>${rankHtml}`;
+      <div class="card"><h2>你的战报</h2>${reports || '<div class="muted">还没有论剑记录</div>'}</div>${rankHtml}`;
   }
   function equipName(eq) { const t = cfg.equipment.find(e => e.id === eq.templateId); return t ? t.name : eq.templateId; }
   function affixText(eq) { return (eq.affixes || []).map(a => `${a.name}${a.type === 'crit' ? '暴击加' + Math.round(a.value * 100) + '%' : a.type === 'stat_random' ? cfg.statNames[a.stat] + '加' + a.value : (cfg.derivedNames[a.type] || a.type) + '加' + a.value}`).join(' · '); }
@@ -161,6 +198,7 @@
     if (!S) return;
     const views = { home: viewHome, cultivate: viewCultivate, arena: viewArena, forge: viewForge, character: viewCharacter, quests: viewQuests };
     $('#app').innerHTML = views[tab]();
+    document.querySelector('.tabs').style.display = 'flex';
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
     bind();
   }

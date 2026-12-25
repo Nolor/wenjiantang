@@ -40,3 +40,14 @@ button.small{padding:6px 10px;font-size:13px;min-height:36px}
 .seg button.on{background:linear-gradient(180deg,#a97f35,#7d5c20);color:#fff8e7}
 input{background:#171310;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px;font-size:16px;width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.num,.stat span:last-child{font-variant-numeric:tabular-nums}
+.stat span:last-child{text-align:right}
+.stat span:first-child{text-align:left}
+.hint-good{color:var(--green);font-size:13px;font-weight:600}
+.hint-even{color:var(--gold2);font-size:13px;font-weight:600}
+.hint-hard{color:var(--red);font-size:13px;font-weight:600}
+.tag-rec{border-color:var(--gold);color:var(--gold2)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sheet{overscroll-behavior:contain}
+.tabs{padding-bottom:env(safe-area-inset-bottom)}
+@media (hover:hover){button:hover{border-color:var(--gold)}}

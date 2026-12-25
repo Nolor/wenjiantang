@@ -106,7 +106,7 @@ const server = http.createServer(async (req, res) => {
         if (url.searchParams.get('refresh')) save.counters.matchRefresh += 1;
         const list = svc.matchList(cfg, save, now, Object.values(db.saves));
         for (const m of list) db.mirrors[m.mirrorId] = m;
-        result = { opponents: list.map(m => ({ mirrorId: m.mirrorId, name: m.name, level: m.level, tier: m.tier, reputation: m.reputation, powerScore: m.derived.powerScore, stale: m.stale })) };
+        result = { opponents: list.map(m => ({ mirrorId: m.mirrorId, name: m.name, level: m.level, tier: m.tier, reputation: m.reputation, powerScore: m.derived.powerScore, stale: m.stale, isReal: !!m.sourcePlayerId })) };
         break;
       }
       case 'POST /arena/challenge': {
