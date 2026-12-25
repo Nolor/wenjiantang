@@ -54,7 +54,7 @@
       <button class="bigbtn" data-go="arena">论剑</button>
       <button class="bigbtn" data-go="forge">炼器</button>
       <button class="bigbtn ${primaryGo === 'character' ? 'primary' : ''}" data-go="character">角色${p.potentialPoints > 0 ? `（${p.potentialPoints}点待分配）` : ''}</button>
-      <button class="bigbtn" data-go="quests">课业</button>
+      <button class="bigbtn" data-go="quests" style="grid-column:1/-1">课业</button>
     </div>
     <div class="card" style="margin-top:12px"><h2>今日</h2>
       <div class="stat"><span>吐纳</span><span>${S.save.counters.cultivateToday} 次</span></div>
@@ -105,9 +105,10 @@
     const opp = sorted.map((o, i) => {
       const ratio = o.powerScore / Math.max(1, myPower);
       const hint = ratio <= 0.9 ? '<span class="hint-good">胜算较高</span>' : ratio <= 1.1 ? '<span class="hint-even">势均力敌</span>' : ratio <= 1.3 ? '<span class="hint-hard">略强于你，谨慎</span>' : '<span class="hint-hard">强敌，新手慎打</span>';
-      return `<div class="card"><div><b>${esc(o.name)}</b> <span class="tag">${o.isReal ? '真人镜像' : '宗门影子'}</span><span class="tag">${cfg.arenaTiers[o.tier].name}档</span>${o.stale ? '<span class="tag">闭关中</span>' : ''}${i === 0 ? '<span class="tag tag-rec">推荐先打</span>' : ''}</div>
+      const recommend = i === 0 && ratio <= 1.1;
+      return `<div class="card"><div><b>${esc(o.name)}</b> <span class="tag">${o.isReal ? '真人镜像' : '宗门影子'}</span><span class="tag">${cfg.arenaTiers[o.tier].name}档</span>${o.stale ? '<span class="tag">闭关中</span>' : ''}${recommend ? '<span class="tag tag-rec">推荐先打</span>' : i === 0 ? '<span class="tag">最弱对手</span>' : ''}</div>
       <div class="row" style="margin-top:6px"><span class="muted num">${esc(o.realm || '')} ${o.level}级${o.code ? ' · ' + o.code : ''} · 战力 ${o.powerScore}（你 ${myPower}）· 剑望 ${o.reputation}</span>${hint}</div>
-      <button class="primary" style="width:100%;margin-top:10px" data-challenge="${esc(o.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>挑战（耗心神十）</button></div>`;
+      <button class="${recommend ? 'primary' : ''}" style="width:100%;margin-top:10px" data-challenge="${esc(o.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>挑战（耗心神十）</button></div>`;
     }).join('');
     const revenge = a.revengeList.length ? `<div class="card"><h2>因果簿</h2>${a.revengeList.map(r => `<div class="row"><span>${esc(r.name || '道友')} 曾胜你镜像</span><button class="small" data-challenge="${esc(r.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>复仇（耗心神十）</button></div>`).join('')}<div class="muted">复仇胜额外剑望加五；被挑战的镜像不扣任何东西。</div></div>` : '';
     const reports = a.reports.slice(0, 8).map((r, i) => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><button class="small" data-report="${i}">看战报</button></div>`).join('');
@@ -226,7 +227,7 @@
     const loot = Object.keys(report.loot || {}).length ? matText(report.loot) : '无';
     showModal(`<div class="${report.win ? 'win' : 'lose'}">${report.win ? '论剑得胜' : '论剑落败'}</div>
       <div class="muted">对手 ${esc(report.opponentName)} · ${report.isRanked ? '排位' : '切磋'} · 掉落 ${loot} · 剑望${report.reputationDelta >= 0 ? '加' : '减'}${Math.abs(report.reputationDelta)}${report.durabilityCost ? ' · 已装备法器器蕴减一' : ''}</div>
-      <button class="primary" style="width:100%;margin-top:10px" id="againBtn">再战一场</button>
+      <button class="primary" style="width:100%;margin-top:10px" id="againBtn">再战一场（耗心神十）</button>
       <div style="margin-top:10px">${report.rounds.map(e => `<div class="ev"><span class="muted">第${e.round}回合</span> ${esc(e.text)}${e.crit ? ' <b>暴击</b>' : ''}${(e.notes || []).map(n => `<div class="note">${esc(n)}</div>`).join('')}<div class="muted">你气血 ${e.actor === 'A' ? e.actorHp : e.targetHp} · 对方气血 ${e.actor === 'A' ? e.targetHp : e.actorHp}</div></div>`).join('')}</div>`);
   }
   function bindAgain() { const b = document.querySelector('#againBtn'); if (b) b.onclick = async () => { document.querySelector('#modal').classList.remove('open'); tab = 'arena'; const r = await api('matchList', { refresh: true }); opponents = r.opponents; if (r.state) S = r.state; render(); window.scrollTo(0, 0); }; }

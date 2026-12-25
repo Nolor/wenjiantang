@@ -52,3 +52,10 @@ node tests/build-demo.mjs       # 重新生成单文件演示版
 | 版号 | MVP 无内购不需要；远期 IAP 才需要 |
 
 主体类型（个人/企业）、用哪个域名、微信抖音账号是否已有，都需要用户确认后再动。
+
+## 部署清单（每次部署必走）
+1. 改完代码跑 `node tests/run.mjs && node tests/tc-extra.mjs` 全过。
+2. **升资源版本号**：`node tests/bump-version.mjs`（内容哈希写入 index 的 app.js/style.css 版本号），不升不许部署——Cloudflare 会缓存旧 js/css 4 小时，老用户会看到旧界面（2026-12-25 第二轮复查教训）。
+3. 构建演示版、提交、推送，确认 Actions 镜像构建 success。
+4. Altare Settings > Image > Redeploy，Stopped 就 Console Start。
+5. 验证 health players 数与首页新版本号，再同步复查。
