@@ -48,18 +48,33 @@ body.C #nav{background:#f7f5ef;border-top:1px solid #0001}
 .anchor{display:block;margin:18px auto 4px}
 body.A .anchor{color:#5b4632}body.B .anchor{color:#ffd60a}body.C .anchor{color:#1d1d1b}
 .ring{transform:rotate(-90deg);transform-origin:center}
-</style></head><body class="A">
+.ic{width:18px;height:18px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body class="A"><svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
+<symbol id="i-realm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M8 14h8"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M5 19L17 7M14 4l6 6M4 14l6 6"/></symbol>
+<symbol id="i-rep" viewBox="0 0 24 24"><path d="M6 21V4h11l-2.5 4L17 12H6"/></symbol>
+<symbol id="i-iron" viewBox="0 0 24 24"><path d="M4 17l4-9h8l4 9zM8 17h8"/></symbol>
+<symbol id="i-cold" viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></symbol>
+<symbol id="i-jade" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></symbol>
+<symbol id="i-cult" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
+<symbol id="i-arena" viewBox="0 0 24 24"><path d="M5 5l11 11M19 5L8 16M5 19h4M15 19h4"/></symbol>
+<symbol id="i-quest" viewBox="0 0 24 24"><path d="M7 4h10v16H7zM10 9h4M10 13h4"/></symbol>
+<symbol id="i-skill" viewBox="0 0 24 24"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></symbol>
+</defs></svg>
 <div id="switch"><button data-t="A" class="on">A 江湖卷轴</button><button data-t="B">B 极简爽快</button><button data-t="C">C 水墨留白</button></div>
 <main id="app">
 <section class="screen on" id="home">
- <div class="top"><span>炼气期 · 二层</span><span>心神 <b id="stamina">110</b></span></div>
+ <div class="top"><span><svg class="ic"><use href="#i-realm"/></svg> 炼气期 · 二层</span><span><svg class="ic"><use href="#i-heart"/></svg> 心神 <b id="stamina">110</b></span></div>
  <h1 class="title">问剑堂</h1>
  <div id="homeBody"></div>
  <button class="primary" id="goCultivate">打坐吐纳</button>
  <button class="ghost" id="goArena">去论剑台 →</button>
 </section>
 <section class="screen" id="cultivate">
- <div class="top"><span>参悟</span><span>心神 <b class="stamina">110</b></span></div>
+ <div class="top"><span><svg class="ic"><use href="#i-cult"/></svg> 参悟</span><span><svg class="ic"><use href="#i-heart"/></svg> 心神 <b class="stamina">110</b></span></div>
  <div id="cultBody"></div>
  <div class="bar"><i id="expBar"></i></div>
  <p id="expText" style="opacity:.7"></p>
@@ -67,7 +82,7 @@ body.A .anchor{color:#5b4632}body.B .anchor{color:#ffd60a}body.C .anchor{color:#
  <button class="ghost" data-home>回主城</button>
 </section>
 <section class="screen" id="arena">
- <div class="top"><span>论剑台</span><span>剑望 <b id="rep">0</b></span></div>
+ <div class="top"><span><svg class="ic"><use href="#i-arena"/></svg> 论剑台</span><span><svg class="ic"><use href="#i-rep"/></svg> 剑望 <b id="rep">0</b></span></div>
  <div id="arenaBody"></div>
  <button class="primary" id="doFight">挑战青衫客 · 影（耗心神十）</button>
  <button class="ghost" data-home>回主城</button>
@@ -78,7 +93,7 @@ body.A .anchor{color:#5b4632}body.B .anchor{color:#ffd60a}body.C .anchor{color:#
  <button class="ghost" data-home>回主城</button>
 </section>
 </main>
-<nav id="nav"><button data-s="home" class="on">主城</button><button data-s="cultivate">参悟</button><button data-s="arena">论剑</button></nav>
+<nav id="nav"><button data-s="home" class="on"><svg class="ic"><use href="#i-home"/></svg> 主城</button><button data-s="cultivate"><svg class="ic"><use href="#i-cult"/></svg> 参悟</button><button data-s="arena"><svg class="ic"><use href="#i-arena"/></svg> 论剑</button></nav>
 <script>
 let theme='A',stamina=110,exp=81,rep=0;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -87,17 +102,17 @@ A:{home:'<p class="story">雨停了。堂前青石还湿着。<br>你昨日败�
 cult:'<p class="story">盘膝坐下，呼吸渐缓。<br>灵气自百会而入，<br>沿经脉走完一周天。</p>',
 arena:'<p class="story">青衫客立在台心，剑未出鞘。<br>他说：昨日那一剑，你看清了吗？</p>',
 lines:['你先出手，庚金剑气破空而去。','青衫客侧身，袖口被削去一角。','他反手一剑，你横剑格住，虎口发麻。','第三剑，你看清了他的破绽。','剑光一闪，胜负已分。'],
-win:'<h1 class="title" style="font-size:38px">胜</h1><p class="story">青衫客收剑，微微颔首。<br>剑望加十五，精铁加三。</p>'},
+win:'<h1 class="title" style="font-size:38px">胜</h1><p class="story">青衫客收剑，微微颔首。<br><svg class="ic"><use href="#i-rep"/></svg> 剑望加十五 · <svg class="ic"><use href="#i-iron"/></svg> 精铁加三</p>'},
 B:{home:'<div class="big">142<small> 战力</small></div><p class="story">差一点就能赢青衫客。<br>先吐纳，还是直接打？</p>',
 cult:'<div class="big" id="expBig">81<small> / 211 道行</small></div><p class="story">一次吐纳，道行暴涨。</p>',
 arena:'<div class="big">170<small> 对手战力</small></div><p class="story">你 142。胜：剑望+15 · 精铁+3<br>败：保底精铁+1</p>',
 lines:['-17','暴击 -25','-17','-9','最后一剑 -14'],
-win:'<div class="big">胜！</div><p class="story" style="font-size:22px">剑望 +15<br>精铁 +3</p>'},
+win:'<div class="big">胜！</div><p class="story" style="font-size:22px"><svg class="ic"><use href="#i-rep"/></svg> 剑望 +15<br><svg class="ic"><use href="#i-iron"/></svg> 精铁 +3</p>'},
 C:{home:'<span class="seal">问剑</span><p class="story">山静。心未静。<br>今日，先修行。</p>',
 cult:'<p class="story">闭目。<br>一呼，一吸。<br>灵气如细雨，落进丹田。</p>',
 arena:'<p class="story">台上无人说话。<br>只有风，吹动衣角。</p>',
 lines:['出剑。','格挡。','退半步。','看清了。','收剑。'],
-win:'<h1 class="title">胜</h1><p class="story">剑望加十五。<br>精铁加三。<br>心，静了一分。</p>'}};
+win:'<h1 class="title">胜</h1><p class="story"><svg class="ic"><use href="#i-rep"/></svg> 剑望加十五<br><svg class="ic"><use href="#i-iron"/></svg> 精铁加三<br>心，静了一分。</p>'}};
 const anchors={
 A:'<svg class="anchor" width="220" height="90" viewBox="0 0 220 90" fill="none" stroke="currentColor"><path d="M0 78 L45 38 L80 62 L120 22 L160 58 L190 40 L220 72" stroke-width="2"/><path d="M110 8 L110 52 M98 40 L122 40" stroke-width="3" stroke-linecap="round"/></svg>',
 B:'<svg class="anchor" width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" stroke="#ffffff22" stroke-width="12" fill="none"/><circle class="ring" cx="85" cy="85" r="74" stroke="currentColor" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="150"/><path d="M85 38 L85 118 M66 96 L104 96" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>',
