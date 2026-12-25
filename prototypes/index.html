@@ -45,6 +45,9 @@ body.C .story{font-size:18px;line-height:2.2;margin:34px 0}
 body.C .primary{background:none;color:#1d1d1b;border:1px solid #1d1d1b;border-radius:2px;letter-spacing:.5em;font-weight:400}
 body.C .bar{height:2px}body.C .bar i{background:#1d1d1b}
 body.C #nav{background:#f7f5ef;border-top:1px solid #0001}
+.anchor{display:block;margin:18px auto 4px}
+body.A .anchor{color:#5b4632}body.B .anchor{color:#ffd60a}body.C .anchor{color:#1d1d1b}
+.ring{transform:rotate(-90deg);transform-origin:center}
 </style></head><body class="A">
 <div id="switch"><button data-t="A" class="on">A 江湖卷轴</button><button data-t="B">B 极简爽快</button><button data-t="C">C 水墨留白</button></div>
 <main id="app">
@@ -95,7 +98,11 @@ cult:'<p class="story">闭目。<br>一呼，一吸。<br>灵气如细雨，落�
 arena:'<p class="story">台上无人说话。<br>只有风，吹动衣角。</p>',
 lines:['出剑。','格挡。','退半步。','看清了。','收剑。'],
 win:'<h1 class="title">胜</h1><p class="story">剑望加十五。<br>精铁加三。<br>心，静了一分。</p>'}};
-function render(){const c=copy[theme];$('#homeBody').innerHTML=c.home;$('#cultBody').innerHTML=c.cult;$('#arenaBody').innerHTML=c.arena;
+const anchors={
+A:'<svg class="anchor" width="220" height="90" viewBox="0 0 220 90" fill="none" stroke="currentColor"><path d="M0 78 L45 38 L80 62 L120 22 L160 58 L190 40 L220 72" stroke-width="2"/><path d="M110 8 L110 52 M98 40 L122 40" stroke-width="3" stroke-linecap="round"/></svg>',
+B:'<svg class="anchor" width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" stroke="#ffffff22" stroke-width="12" fill="none"/><circle class="ring" cx="85" cy="85" r="74" stroke="currentColor" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="150"/><path d="M85 38 L85 118 M66 96 L104 96" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>',
+C:'<svg class="anchor" width="240" height="110" viewBox="0 0 240 110" fill="none" stroke="currentColor"><path d="M0 96 Q60 40 110 78 T240 66" stroke-width="1.5" opacity=".55"/><path d="M0 104 Q80 62 150 92 T240 88" stroke-width="1.5" opacity=".3"/><circle cx="196" cy="26" r="13" fill="#b3352b" stroke="none" opacity=".9"/></svg>'};
+function render(){const c=copy[theme];$('#homeBody').innerHTML=anchors[theme]+c.home;$('#cultBody').innerHTML=c.cult;$('#arenaBody').innerHTML=c.arena;
 $('#expBar').style.width=Math.min(100,exp/211*100)+'%';$('#expText').textContent='道行 '+exp+' / 211';
 $$('.stamina,#stamina').forEach(e=>e.textContent=stamina);$('#rep').textContent=rep;}
 function show(id){$$('.screen').forEach(e=>e.classList.toggle('on',e.id===id));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));window.scrollTo(0,0);}
