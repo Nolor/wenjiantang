@@ -69,7 +69,7 @@
       : `这次预计道行加${gain}，吐纳后本层道行 ${p.exp + gain} / ${S.expNeed}。`;
     const fullIn = st.current >= cfg.constants.STAMINA_MAX ? '心神已满' : `心神恢复满还需约${(cfg.constants.STAMINA_MAX - st.current) * 10}分钟`;
     return `${header()}
-    ${p.potentialPoints > 0 ? `<div class="card"><b>有 ${p.potentialPoints} 点资质点待分配</b><div class="muted">分配后战力立刻提升，论剑镜像同步更新。</div><button data-go="character" style="margin-top:8px;width:100%">去角色页加点（${p.potentialPoints}点）</button></div>` : ''}
+    ${p.potentialPoints > 0 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点资质点，去加点 →</button>` : ''}
     <img src="/cultivate.webp" alt="闭关参悟" style="width:100%;border-radius:6px"><p class="story">盘膝坐下，呼吸渐缓。<br>灵气自百会而入，走完一周天。</p><div class="card">
       <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
       <div class="bar exp"><i style="width:${pct}%"></i></div>
@@ -211,7 +211,7 @@
       ${q.claimed ? '<span class="muted">已领取</span>' : q.done ? `<button class="small primary" data-claim="${q.id}">领取</button>` : `<button class="small" data-go="${how[1]}">去做</button>`}</div>`;
     }).join('')}</div>`;
     return `${header()}${list(quests.daily, '修行课业（每日）')}${list(quests.weekly, '宗门功课（每周）')}
-    <div class="card muted">宗门大比每周日晚十点结算：按剑望排名发奖，随后剑望软重置。跨天未领的课业奖励作废。</div>`;
+    <div class="card muted">周日晚十点大比结算，跨天奖励作废。</div>`;
   }
   let lastFocus = null;
   function showModal(html) { lastFocus = document.activeElement; $('#sheet').innerHTML = html + '<button style="width:100%;margin-top:14px" id="closeModal">关闭</button>'; $('#modal').classList.add('open'); const close = () => { $('#modal').classList.remove('open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }; $('#closeModal').onclick = close; $('#modal').onclick = (e) => { if (e.target.id === 'modal') close(); }; document.onkeydown = (e) => { if (e.key === 'Escape') close(); }; $('#closeModal').focus(); }
