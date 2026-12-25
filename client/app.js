@@ -216,12 +216,12 @@
   }
   let lastFocus = null;
   function showModal(html) { lastFocus = document.activeElement; $('#sheet').innerHTML = html + '<button style="width:100%;margin-top:14px" id="closeModal">关闭</button>'; $('#modal').classList.add('open'); const close = () => { $('#modal').classList.remove('open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }; $('#closeModal').onclick = close; $('#modal').onclick = (e) => { if (e.target.id === 'modal') close(); }; document.onkeydown = (e) => { if (e.key === 'Escape') close(); }; $('#closeModal').focus(); }
-  function showReport(report) { setTimeout(() => document.querySelectorAll('.ev').forEach((el, i) => setTimeout(() => el.classList.add('show'), 650 * (i + 1))), 60);
+  function showReport(report) { setTimeout(() => document.querySelectorAll('.ev').forEach((el, i) => setTimeout(() => el.classList.add('show'), 260 * (i + 1))), 60);
     const loot = Object.keys(report.loot || {}).length ? matText(report.loot) : '无';
     showModal(`<div class="${report.win ? 'win' : 'lose'}">${report.win ? '论剑得胜' : '论剑落败'}</div>
       <div class="muted">对手 ${esc(report.opponentName)} · ${report.isRanked ? '排位' : '切磋'} · 掉落 ${loot} · 剑望${report.reputationDelta >= 0 ? '加' : '减'}${Math.abs(report.reputationDelta)}${report.durabilityCost ? ' · 已装备法器器蕴减一' : ''}</div>
       <button class="primary" style="width:100%;margin-top:10px" id="againBtn">再战一场（耗心神十）</button>
-      <div style="margin-top:10px">${report.rounds.map(e => `<div class="ev"><span class="muted">第${e.round}回合</span> ${esc(e.text)}${e.crit ? ' <b>暴击</b>' : ''}${(e.notes || []).map(n => `<div class="note">${esc(n)}</div>`).join('')}<div class="muted">你气血 ${e.actor === 'A' ? e.actorHp : e.targetHp} · 对方气血 ${e.actor === 'A' ? e.targetHp : e.actorHp}</div></div>`).join('')}</div>`);
+      <button class="small" onclick="document.querySelectorAll('.ev').forEach(e=>e.classList.add('show'))">跳过</button><div style="margin-top:8px">${report.rounds.map(e => `<div class="ev"><span class="muted">${e.round}</span> ${esc(e.text)}${e.crit ? ' <b>暴击</b>' : ''} <span class="muted">你${e.actor === 'A' ? e.actorHp : e.targetHp} · 敌${e.actor === 'A' ? e.targetHp : e.actorHp}</span></div>`).join('')}</div>`);
   }
   function bindAgain() { const b = document.querySelector('#againBtn'); if (b) b.onclick = async () => { document.querySelector('#modal').classList.remove('open'); tab = 'arena'; const r = await api('matchList', { refresh: true }); opponents = r.opponents; if (r.state) S = r.state; render(); window.scrollTo(0, 0); }; }
   function levelUpModal(ups) {
