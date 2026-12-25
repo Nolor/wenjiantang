@@ -77,7 +77,7 @@
       : `这次预计道行加${gain}，吐纳后本层道行 ${p.exp + gain} / ${S.expNeed}。`;
     const fullIn = st.current >= cfg.constants.STAMINA_MAX ? '心神已满' : `心神恢复满还需约${(cfg.constants.STAMINA_MAX - st.current) * 10}分钟`;
     return `${header()}
-    ${p.potentialPoints > 0 ? `<div class="card"><b>有 ${p.potentialPoints} 点资质点待分配</b><div class="muted">分配后战力立刻提升，论剑镜像同步更新。</div><button class="primary" data-go="character" style="margin-top:8px;width:100%">去角色页加点（${p.potentialPoints}点）</button></div>` : ''}
+    ${p.potentialPoints > 0 ? `<div class="card"><b>有 ${p.potentialPoints} 点资质点待分配</b><div class="muted">分配后战力立刻提升，论剑镜像同步更新。</div><button data-go="character" style="margin-top:8px;width:100%">去角色页加点（${p.potentialPoints}点）</button></div>` : ''}
     <div class="card"><h2>闭关参悟</h2>
       <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
       <div class="bar exp"><i style="width:${pct}%"></i></div>
@@ -113,7 +113,7 @@
     const revenge = a.revengeList.length ? `<div class="card"><h2>因果簿</h2>${a.revengeList.map(r => `<div class="row"><span>${esc(r.name || '道友')} 曾胜你镜像</span><button class="small" data-challenge="${esc(r.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>复仇（耗心神十）</button></div>`).join('')}<div class="muted">复仇胜额外剑望加五；被挑战的镜像不扣任何东西。</div></div>` : '';
     const reports = a.reports.slice(0, 8).map((r, i) => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><button class="small" data-report="${i}">看战报</button></div>`).join('');
     const rankHtml = rank ? `<div class="card"><h2>论剑榜</h2>${rank.slice(0, 20).map((r, i) => `<div class="stat"><span>第${i + 1}名 ${esc(r.name)}${r.code ? ' · ' + r.code : ''}<div class="muted">${esc(r.realm || '')} ${r.level}级${r.title ? ' · ' + esc(r.title) : ''} · ${r.wins}胜</div></span><span>剑望 ${r.reputation}</span></div>`).join('') || '<div class="muted">榜上暂无他人</div>'}</div>` : '';
-    return `${header()}${p.potentialPoints >= 5 ? `<div class="card"><b>还有 ${p.potentialPoints} 点资质点没分配</b><div class="muted">没加点去论剑很难赢，先分配再打。</div><button class="primary" data-go="character" style="margin-top:8px">去加点</button></div>` : ''}<div class="card"><h2>论剑台</h2>
+    return `${header()}${p.potentialPoints >= 5 ? `<div class="card"><b>还有 ${p.potentialPoints} 点资质点没分配</b><div class="muted">没加点去论剑很难赢，先分配再打。</div><button data-go="character" style="margin-top:8px">去加点</button></div>` : ''}<div class="card"><h2>论剑台</h2>
       <div class="stat"><span>剑望</span><span>${p.reputation}</span></div>
       <div class="stat"><span>今日排位</span><span>${a.challengesToday} / ${cfg.constants.RANKED_FREE_PER_DAY} 场</span></div>
       <div class="stat"><span>战绩</span><span>${a.wins} 胜 ${a.losses} 负</span></div>
