@@ -234,7 +234,8 @@
     const views = { home: viewHome, cultivate: viewCultivate, arena: viewArena, forge: viewForge, character: viewCharacter, quests: viewQuests };
     $('#app').innerHTML = views[tab]();
     document.querySelector('.tabs').style.display = 'flex';
-    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    const unlock = { forge: 3, quests: 2 };
+    document.querySelectorAll('.tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); const need = unlock[b.dataset.tab]; const locked = need && S.save.player.level < need; b.style.opacity = locked ? .45 : 1; b.title = locked ? need + '级开启' : ''; });
     bind();
   }
   function bind() {
@@ -292,7 +293,7 @@
   }
   window.WJT_START = async function (adapter, config) {
     api = adapter; cfg = config;
-    document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
+    document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { const need = { forge: 3, quests: 2 }[b.dataset.tab]; if (need && S.save.player.level < need) return toast(need + '级开启，先吐纳升境界'); go(b.dataset.tab); });
     const r = await api('login', {});
     S = r.state; render();
     if (S.offlinePreview && S.offlinePreview.exp > 0) {
