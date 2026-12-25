@@ -73,3 +73,5 @@ button:active{transform:scale(.97)}
 
 #app img{max-height:190px;object-fit:cover}
 /* tabs3 */
+
+.row{flex-wrap:wrap;gap:4px 10px}.row>*{min-width:0}.hint-good,.hint-even,.hint-hard{white-space:nowrap;flex-shrink:0}
