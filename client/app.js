@@ -18,11 +18,13 @@
       return r;
     } catch (e) { toast(e.message || '操作失败'); render(); return null; }
   }
+  const EVENTS=[['山道遇老者赠茶','喝下','道谢离去'],['溪边捡到旧剑穗','系上','放回原处'],['夜闻钟声','静坐聆听','继续赶路'],['市集听闻秘闻','驻足细听','一笑而过'],['雨后彩虹','驻足观赏','趁晴赶路'],['樵夫指路','道谢','独自探路'],['古碑残字','拓印下来','默记于心'],['白鹤盘旋','仰头观看','低头前行'],['茶摊拼桌','闲聊几句','独自饮茶'],['落叶满径','扫开一条路','踏叶而行']];
+  function maybeEvent(){ if(Math.random()>0.25) return; const e=EVENTS[Math.floor(Math.random()*EVENTS.length)]; showModal(`<h2>奇遇</h2><p>${e[0]}。</p><div class="grid2"><button class="primary" onclick="document.querySelector('#modal').classList.remove('open')">${e[1]}</button><button onclick="document.querySelector('#modal').classList.remove('open')">${e[2]}</button></div>`); }
   function header() {
     const p = S.save.player, st = S.save.stamina;
     const pct = Math.min(100, st.current / cfg.constants.STAMINA_MAX * 100);
     const nextIn = st.current >= cfg.constants.STAMINA_MAX ? '已满' : `下一点约${Math.max(1, Math.ceil((600000 - (Date.now() - st.lastTickAt) % 600000) / 60000))}分钟`;
-    return `<div class="topbar"><div class="row" style="font-size:13px;color:#96835f"><span><b>${esc(p.name)}</b> · ${esc(S.realm)}</span><span class="num"><svg class="ic"><use href="#i-heart"/></svg> ${st.current}/${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '溢出' : ''} · 战力 ${S.derived.powerScore}${p.pills ? ` · 聚神丹×${p.pills}` : ''}</span></div><div class="bar"><i style="width:${pct}%"></i></div>${p.pills ? '<button class="small" id="usePill">服用聚神丹（心神加二十）</button>' : ''}</div>`;
+    return `<div class="topbar"><div class="row" style="font-size:13px;color:#96835f"><span><b>${esc(p.name)}</b> · ${esc(S.realm)}</span><span class="num">心神 ${st.current}/${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '溢出' : ''} · 战力 ${S.derived.powerScore}${p.pills ? ` · 聚神丹×${p.pills}` : ''}</span></div><div class="bar"><i style="width:${pct}%"></i></div>${p.pills ? '<button class="small" id="usePill">服用聚神丹（心神加二十）</button>' : ''}</div>`;
   }
   function viewHome() {
     const p = S.save.player, st = S.save.stamina, a = S.save.arena;
@@ -250,7 +252,7 @@
     on('#cultivateBtn', () => {
       const btn = document.querySelector('#cultivateBtn');
       let done = false;
-      const finish = () => { if (done) return; done = true; act('cultivate', {}, r => { floatText(`道行 +${r.exp}`); levelUpModal(r.levelUps); }); };
+      const finish = () => { if (done) return; done = true; act('cultivate', {}, r => { floatText(`道行 +${r.exp}`); if(r.levelUps&&r.levelUps.length)levelUpModal(r.levelUps); else setTimeout(maybeEvent,600); }); };
       btn.disabled = true; btn.textContent = '运功中…点此跳过';
       btn.onclick = finish;
       setTimeout(finish, 3000);
