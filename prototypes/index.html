@@ -62,6 +62,10 @@ body.A .anchor{color:#5b4632}body.B .anchor{color:#ffd60a}body.C .anchor{color:#
 <symbol id="i-cult" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
 <symbol id="i-arena" viewBox="0 0 24 24"><path d="M5 5l11 11M19 5L8 16M5 19h4M15 19h4"/></symbol>
 <symbol id="i-quest" viewBox="0 0 24 24"><path d="M7 4h10v16H7zM10 9h4M10 13h4"/></symbol>
+<symbol id="i-weapon" viewBox="0 0 24 24"><path d="M5 19L17 7M13 4l7 7M4 14l6 6"/></symbol>
+<symbol id="i-armor" viewBox="0 0 24 24"><path d="M8 4L4 7l2 4v9h12v-9l2-4-4-3a4 4 0 0 1-8 0z"/></symbol>
+<symbol id="i-shoes" viewBox="0 0 24 24"><path d="M4 16c4 0 6-1 8-4l2 3c2 1 4 1 6 1v4H4z"/></symbol>
+<symbol id="i-acc" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 9l3-5 3 5"/></symbol>
 <symbol id="i-skill" viewBox="0 0 24 24"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></symbol>
 </defs></svg>
 <div id="switch"><button data-t="A" class="on">A 江湖卷轴</button><button data-t="B">B 极简爽快</button><button data-t="C">C 水墨留白</button></div>
@@ -70,7 +74,10 @@ body.A .anchor{color:#5b4632}body.B .anchor{color:#ffd60a}body.C .anchor{color:#
  <div class="top"><span><svg class="ic"><use href="#i-realm"/></svg> 炼气期 · 二层</span><span><svg class="ic"><use href="#i-heart"/></svg> 心神 <b id="stamina">110</b></span></div>
  <h1 class="title">问剑堂</h1>
  <div id="homeBody"></div>
- <button class="primary" id="goCultivate">打坐吐纳</button>
+ <div style="display:flex;justify-content:space-between;margin:18px 0;font-size:14px;opacity:.85">
+<span><svg class="ic"><use href="#i-power"/></svg> 战力 142</span><span><svg class="ic"><use href="#i-iron"/></svg> 精铁 3</span><span><svg class="ic"><use href="#i-cold"/></svg> 寒髓 0</span><span><svg class="ic"><use href="#i-star"/></svg> 星砂 0</span><span><svg class="ic"><use href="#i-jade"/></svg> 灵石 1</span></div>
+<div style="display:flex;justify-content:space-between;margin:0 0 22px;font-size:14px;opacity:.85">
+<span><svg class="ic"><use href="#i-weapon"/></svg> 青钢剑</span><span><svg class="ic"><use href="#i-armor"/></svg> 布衣</span><span><svg class="ic"><use href="#i-shoes"/></svg> 草鞋</span><span><svg class="ic"><use href="#i-acc"/></svg> 木佩</span><span><svg class="ic"><use href="#i-skill"/></svg> 庚金剑气</span></div><button class="primary" id="goCultivate">打坐吐纳</button>
  <button class="ghost" id="goArena">去论剑台 →</button>
 </section>
 <section class="screen" id="cultivate">
