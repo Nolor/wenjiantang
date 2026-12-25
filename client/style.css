@@ -1,14 +1,14 @@
 /* 问剑堂 A 江湖卷轴：文字为主，视觉为辅。米纸、衬线、叙事短句、一屏一焦点。 */
 :root{--paper:#f3ead6;--ink:#33291a;--sub:#7a6a50;--line:#d8c9a3;--accent:#5b4632;--red:#a33b2e;--good:#4a7a3a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Songti SC","STSong","SimSun",serif;font-size:17px;line-height:1.75}
+body{margin:0;background:linear-gradient(180deg,#f6efdc,#efe3c8);color:var(--ink);font-family:"Songti SC","STSong","SimSun",serif;font-size:17px;line-height:1.75}
 #app{max-width:480px;margin:0 auto;padding:20px 24px 116px;animation:in .45s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-h1{font-size:42px;letter-spacing:.32em;margin:14px 0 4px;font-weight:700}
+h1{font-size:44px;letter-spacing:.45em;text-indent:.45em;text-align:center;margin:14px 0 4px;font-weight:700}
 h2{font-size:21px;letter-spacing:.18em;margin:0 0 10px}
 button{font:inherit;cursor:pointer;min-height:52px;padding:10px 16px;border:1px solid var(--accent);border-radius:4px;background:transparent;color:var(--ink);transition:transform .12s,background .2s}
 button:active{transform:scale(.97)}button:disabled{opacity:.42;cursor:default}
-button.primary{background:var(--accent);color:#f7efdb;letter-spacing:.28em;font-weight:700;width:100%;min-height:60px;font-size:18px}
+button.primary{background:linear-gradient(180deg,#6a543c,#4e3b28);box-shadow:0 3px 10px #5b463233;color:#f7efdb;letter-spacing:.28em;font-weight:700;width:100%;min-height:60px;font-size:18px}
 button.small{min-height:44px;padding:6px 12px;font-size:15px}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .topbar{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
@@ -18,7 +18,7 @@ button.small{min-height:44px;padding:6px 12px;font-size:15px}
 .bar{height:5px;background:#e2d5b4;border-radius:99px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--red);transition:width .9s cubic-bezier(.2,.9,.2,1)}
 .card{border:none;border-bottom:1px solid var(--line);padding:18px 0;margin:0;background:none}
-.story{font-size:19px;line-height:2;border-left:2px solid #b39b63;padding-left:18px;margin:22px 0}
+.story{font-size:19px;line-height:2.15;border-left:2px solid #b39b63;padding-left:18px;margin:22px 0}
 .anchor{display:block;margin:14px auto 2px;color:var(--accent)}
 .ic{width:18px;height:18px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .iconline{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin:14px 0 20px}
@@ -33,14 +33,14 @@ button.small{min-height:44px;padding:6px 12px;font-size:15px}
 .hint-good{color:var(--good)}.hint-even{color:#9a7b2d}.hint-hard{color:var(--red)}
 .q-white{color:#6b6252}.q-green{color:#4a7a3a}.q-blue{color:#33608c}.q-purple{color:#6d4a8c}
 .dead{opacity:.5}.note{color:var(--sub);font-size:15px}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,#f6efdc,#efe3c8);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .tabs>div{max-width:480px;margin:auto;display:flex}
 .tabs button{flex:1;border:none;background:none;min-height:60px;font-size:14px;color:var(--sub);letter-spacing:.08em;white-space:nowrap;line-height:1.25;padding:8px 2px}
 .tabs .ic{display:block;margin:0 auto 3px}
 .tabs button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--red)}
 .modal{position:fixed;inset:0;background:#33291a88;display:none;z-index:9}
 .modal.open{display:flex;align-items:flex-end}
-.sheet{background:var(--paper);width:100%;max-width:480px;margin:auto;max-height:86vh;overflow:auto;border-radius:14px 14px 0 0;padding:24px;animation:up .35s ease-out}
+.sheet{background:linear-gradient(180deg,#f6efdc,#efe3c8);width:100%;max-width:480px;margin:auto;max-height:86vh;overflow:auto;border-radius:14px 14px 0 0;padding:24px;animation:up .35s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .ev{padding:7px 0;border-bottom:1px dashed #e0d2ac;opacity:0;transform:translateY(8px);transition:.5s}
 .ev.show{opacity:1;transform:none}

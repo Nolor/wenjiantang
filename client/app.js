@@ -42,7 +42,7 @@
     const isNew = p.level === 1 && S.save.counters.cultivateToday === 0 && a.wins + a.losses === 0;
     const primaryGo = p.potentialPoints > 0 && p.level > 1 ? 'character' : 'cultivate';
     return `${header()}
-    <h1>问剑堂</h1><svg class="anchor" width="230" height="96" viewBox="0 0 230 96" fill="none"><path d="M0 84 L42 46 L76 68 L118 30 L156 64 L188 46 L230 78" stroke="#b39b63" stroke-width="2"/><g stroke="#5b4632" stroke-width="2.4" stroke-linecap="round"><path d="M115 2 L124 40 L118 52 L112 52 L106 40 Z" fill="#e8dcc0"/><path d="M96 56 Q115 48 134 56"/><path d="M112 56 L112 72 L118 72 L118 56"/><circle cx="115" cy="75" r="4" fill="#a33b2e" stroke="none"/></g></svg>
+    <h1>问剑堂</h1><svg class="anchor" width="300" height="120" viewBox="0 0 300 120" fill="none"><path d="M0 92 Q50 58 92 80 T196 66 T300 88 V120 H0Z" fill="#cbb98d" opacity=".45"/><path d="M0 104 Q64 76 124 94 T300 100 V120 H0Z" fill="#a98f5f" opacity=".4"/><path d="M18 84 Q70 44 118 70" stroke="#8a744a" stroke-width="1.6"/><path d="M182 70 Q232 40 284 76" stroke="#8a744a" stroke-width="1.6"/><g><path d="M150 8 L157 46 L152.5 58 L147.5 58 L143 46Z" fill="#efe4c8" stroke="#5b4632" stroke-width="1.8"/><path d="M150 12 V54" stroke="#b39b63" stroke-width="1.2"/><path d="M132 62 Q150 54 168 62" stroke="#5b4632" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="146.5" y="62" width="7" height="16" rx="2" fill="#5b4632"/><circle cx="150" cy="83" r="4.5" fill="#a33b2e"/><path d="M150 87 q-3 10 -7 14 M150 87 q3 10 7 14" stroke="#a33b2e" stroke-width="1.6" fill="none"/></g></svg>
     <p class="story">入堂第${dayX}日。${esc(p.name)}，${esc(S.realm)}。<br>今日，先修行，还是先问剑？</p>
     ${S.offlinePreview.exp > 0 ? `<div class="banner">洞府静修道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}，在下方每日补给处领取。</div>` : ''}
     ${isNew ? '<div class="card"><h2>新手三步</h2><div class="muted">一、先去参悟打坐吐纳升境界；二、升级后到角色页分配资质点；三、去论剑台赢材料炼第一把剑。</div></div>' : ''}
@@ -54,7 +54,6 @@
     </div>
     <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
     <button data-go="arena" style="width:100%;border:none">去论剑台 →</button>
-    <div class="iconline"><span><svg class="ic"><use href="#i-cult"/></svg> 吐纳 ${S.save.counters.cultivateToday}次</span><span><svg class="ic"><use href="#i-arena"/></svg> 排位 ${a.challengesToday}/${cfg.constants.RANKED_FREE_PER_DAY}</span><span><svg class="ic"><use href="#i-rep"/></svg> 剑望 ${p.reputation}</span></div>
     <div class="card"><h2>论剑实录（与你相关）</h2>
       ${myReports || '<div class="muted">暂无与你相关的论剑记录。去论剑台打第一场，胜负会记在这里。</div>'}
     </div>`;
