@@ -46,9 +46,9 @@ function send(res, code, obj) {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(body);
 }
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp' };
 function serveStatic(req, res, urlPath) {
-  const map = { '/': 'client/index.html', '/app.js': 'client/app.js', '/style.css': 'client/style.css' };
+  const map = { '/': 'client/index.html', '/app.js': 'client/app.js', '/style.css': 'client/style.css', '/hero.webp': 'client/hero.webp' };
   let rel = map[urlPath];
   if (!rel && urlPath.startsWith('/shared/')) rel = urlPath.slice(1);
   if (!rel) return false;

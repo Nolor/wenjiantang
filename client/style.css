@@ -1,10 +1,10 @@
 /* 问剑堂 A 江湖卷轴：文字为主，视觉为辅。米纸、衬线、叙事短句、一屏一焦点。 */
 :root{--paper:#f3ead6;--ink:#33291a;--sub:#7a6a50;--line:#d8c9a3;--accent:#5b4632;--red:#a33b2e;--good:#4a7a3a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:linear-gradient(180deg,#f6efdc,#efe3c8);color:var(--ink);font-family:"Songti SC","STSong","SimSun",serif;font-size:17px;line-height:1.75}
+body{margin:0;background:linear-gradient(180deg,#f6efdc,#efe3c8);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:17px;line-height:1.75}
 #app{max-width:480px;margin:0 auto;padding:20px 24px 150px;animation:in .45s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-h1{font-size:44px;letter-spacing:.45em;text-indent:.45em;text-align:center;margin:14px 0 4px;font-weight:700}
+h1{font-weight:900;font-size:44px;letter-spacing:.45em;text-indent:.45em;text-align:center;margin:14px 0 4px;font-weight:700}
 h2{font-size:21px;letter-spacing:.18em;margin:0 0 10px}
 button{font:inherit;cursor:pointer;min-height:52px;padding:10px 16px;border:1px solid var(--accent);border-radius:4px;background:transparent;color:var(--ink);transition:transform .12s,background .2s}
 button:active{transform:scale(.97)}button:disabled{opacity:.42;cursor:default}
