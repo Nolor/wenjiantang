@@ -48,7 +48,7 @@
 <div class="bar" style="height:9px"><i style="width:${S.expNeed ? Math.min(100, p.exp / S.expNeed * 100) : 100}%"></i></div>
 <p class="muted" style="margin:2px 0 14px">${S.expNeed ? `道行 ${p.exp}/${S.expNeed}` : '已炼虚圆满'} · 吐纳升境界，论剑赢材料。</p>
         <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
-    <button data-go="arena" style="width:100%;border:none">去论剑台 →</button>
+    
     <div class="grid2" style="margin:4px 0 12px"><button data-go="forge">${p.level < 3 ? '炼器坊（3级开）' : '炼器坊'}</button><button data-go="quests">${p.level < 2 ? '课业（2级开）' : '课业领奖'}</button></div>
     
     <div class="card"><h2>每日补给</h2><div class="grid2">
