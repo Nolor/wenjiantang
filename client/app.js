@@ -157,7 +157,7 @@
         ${eq.affixes.length ? `<div class="muted">器纹：${affixText(eq)}</div>` : ''}</div>${action}</div>`;
       }).join('') : '<div class="card muted">还没有装备，先去论剑赢些材料，炼第一把剑。</div>';
     }
-    return `${header()}<div class="card"><h2>炼器坊</h2>
+    return `${header()}<div class="card"><img src="/forge.webp" alt="炼器坊" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">炼器坊</h2>
       <div class="muted">材料只产自论剑台，胜场掉落、败场保底精铁一。</div>
       <div class="stat"><span>材料</span><span>${Object.entries(p.materials).map(([k, v]) => cfg.materialNames[k] + ' ' + v).join(' · ')}</span></div>
       <button data-go="arena" style="margin-top:8px">去论剑赢材料（耗心神十）</button></div>
