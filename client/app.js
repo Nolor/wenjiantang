@@ -44,13 +44,8 @@
 <span class="pill">灵石 ${p.materials.jade ?? 0}</span><span class="pill">剑望 ${a.reputation ?? p.reputation}</span><span class="pill">精铁 ${p.materials.iron ?? 0}</span><span class="pill">寒髓 ${p.materials.coldIron ?? 0}</span></div>
 <div class="row"><b style="font-size:19px">${esc(p.name)}</b><span class="muted">${esc(S.realm)} · 入江湖第${dayX}日</span></div>
 <div class="bar" style="height:9px"><i style="width:${S.expNeed ? Math.min(100, p.exp / S.expNeed * 100) : 100}%"></i></div>
-<p class="muted" style="margin:2px 0 14px">${S.expNeed ? `道行 ${p.exp}/${S.expNeed}` : '已炼虚圆满'} · 今日先修行，还是先问剑？</p>
-    ${p.level < 5 ? `<div class="card"><h2>新手之路</h2>${[
-['打坐吐纳升境界', S.save.counters.cultivateToday > 0 || p.level > 1, 'cultivate'],
-['升级后去角色页加点', p.level > 1 && p.potentialPoints === 0, 'character'],
-['去论剑台打一场赢材料', a.wins + a.losses > 0, 'arena'],
-['材料够了去炼器坊铸剑', (p.materials.iron ?? 0) >= 10, 'forge']].map(([t, done, go], i, arr) => { const cur = !done && arr.slice(0, i).every(x => x[1]); return `<div class="row" style="padding:7px 0"><span style="${done ? 'color:#6B7B3C' : cur ? 'font-weight:700' : 'color:#9C8B7A'}">${done ? '✓' : i + 1} ${t}</span>${cur ? `<button class="small primary" data-go="${go}">去做</button>` : ''}</div>`; }).join('')}<div class="muted">心神是行动力，吐纳和论剑都要花；道行满了升境界。</div></div>` : ''}
-    <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
+<p class="muted" style="margin:2px 0 14px">${S.expNeed ? `道行 ${p.exp}/${S.expNeed}` : '已炼虚圆满'} · 吐纳升境界，论剑赢材料。</p>
+        <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
     <button data-go="arena" style="width:100%;border:none">去论剑台 →</button>
     
     <div class="card"><h2>每日补给</h2><div class="grid2">
