@@ -41,8 +41,8 @@
     return `${header()}
     <h1>侠客行</h1><img src="/hero.webp" alt="侠客行" style="width:100%;border-radius:6px;margin:6px 0 4px">
     <div style="display:flex;gap:8px;margin:14px 0">
-<span class="pill">心神 ${st.current}</span><span class="pill">剑望 ${a.reputation ?? p.reputation}</span><span class="pill">精铁 ${p.materials.iron ?? 0}</span><span class="pill"><svg class="ic"><use href="#i-power"/></svg> ${S.derived.powerScore}</span></div>
-<div class="row"><b style="font-size:19px">${esc(p.name)}</b><span class="muted">${esc(S.realm)} · 入堂第${dayX}日</span></div>
+<span class="pill">灵石 ${p.materials.jade ?? 0}</span><span class="pill">剑望 ${a.reputation ?? p.reputation}</span><span class="pill">精铁 ${p.materials.iron ?? 0}</span><span class="pill">寒髓 ${p.materials.coldIron ?? 0}</span></div>
+<div class="row"><b style="font-size:19px">${esc(p.name)}</b><span class="muted">${esc(S.realm)} · 入江湖第${dayX}日</span></div>
 <div class="bar" style="height:9px"><i style="width:${S.expNeed ? Math.min(100, p.exp / S.expNeed * 100) : 100}%"></i></div>
 <p class="muted" style="margin:2px 0 14px">${S.expNeed ? `道行 ${p.exp}/${S.expNeed}` : '已炼虚圆满'} · 今日先修行，还是先问剑？</p>
     <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
