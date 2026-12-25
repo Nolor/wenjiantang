@@ -35,7 +35,7 @@ button.small{white-space:nowrap;min-height:44px;padding:6px 12px;font-size:15px}
 .dead{opacity:.5}.note{color:#9C8B7A;font-size:13.5px}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%,#faf5e9,#F5F0E1 65%,#efe6d2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .tabs>div{width:100%;display:flex}
-.tabs button{flex:1;border:none;background:none;min-height:86px;font-size:14px;color:#9C8B7A;letter-spacing:.08em;white-space:nowrap;line-height:1.25;padding:10px 2px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;border:none;background:none;min-height:64px;font-size:14px;color:#9C8B7A;letter-spacing:.08em;white-space:nowrap;line-height:1.25;padding:10px 2px calc(8px + env(safe-area-inset-bottom))}
 .tabs .ic{display:block;margin:2px auto 5px;width:27px;height:27px}
 .tabs button.on{color:#B5651D;font-weight:700}
 .modal{position:fixed;inset:0;background:#33291a88;display:none;z-index:9}
@@ -61,7 +61,7 @@ button.primary{min-height:68px;font-size:21px;border-radius:14px}
 .grid2 button{white-space:nowrap;font-size:15px}
 
 button.primary:disabled{opacity:.78}
-.tabs button{padding-top:14px}
+.tabs button{padding-top:7px}
 
 @keyframes pageIn{from{transform:translateY(10px)}to{transform:none}}
 #app{animation:pageIn .28s ease-out}
