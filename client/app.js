@@ -47,6 +47,7 @@
 <p class="muted" style="margin:2px 0 14px">${S.expNeed ? `道行 ${p.exp}/${S.expNeed}` : '已炼虚圆满'} · 吐纳升境界，论剑赢材料。</p>
         <button class="primary" data-go="${primaryGo}">${primaryGo === 'character' ? `去加点（${p.potentialPoints}点待分配）` : '打坐吐纳'}</button>
     <button data-go="arena" style="width:100%;border:none">去论剑台 →</button>
+    <div class="grid2" style="margin:4px 0 12px"><button data-go="forge">${p.level < 3 ? '炼器坊（3级开）' : '炼器坊'}</button><button data-go="quests">${p.level < 2 ? '课业（2级开）' : '课业领奖'}</button></div>
     
     <div class="card"><h2>每日补给</h2><div class="grid2">
       <button id="supplyNoon" ${st.supplyClaimed.noon || !S.supplyWindow.noon || overflowFull ? 'disabled' : ''}>${noonBtn}</button>
@@ -239,7 +240,7 @@
     bind();
   }
   function bind() {
-    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const need = { forge: 3, quests: 2 }[b.dataset.go]; if (need && S.save.player.level < need) return toast(need + '级开启，先吐纳升境界'); go(b.dataset.go); });
     const on = (sel, fn) => { const el = $(sel); if (el) el.onclick = fn; };
     on('#usePill', () => act('usePill', {}, () => toast('心神已补')));
     on('#supplyNoon', () => act('claimSupply', { slot: 'noon' }, () => toast('午间补给已领')));
