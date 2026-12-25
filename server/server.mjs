@@ -12,8 +12,11 @@ const dbPath = process.env.WJT_DB || path.join(root, 'data/db.json');
 const DEV = process.env.WJT_DEV === '1';
 
 function loadDb() {
-  try { return JSON.parse(fs.readFileSync(dbPath, 'utf8')); }
-  catch { return { saves: {}, tokens: {}, idempotent: {}, mirrors: {}, lastWeeklySettle: '' }; }
+  // TC19：主存档损坏时回滚到 .bak 备份，不丢号
+  for (const f of [dbPath, dbPath + '.bak']) {
+    try { const d = JSON.parse(fs.readFileSync(f, 'utf8')); if (d && d.saves) return d; } catch {}
+  }
+  return { saves: {}, tokens: {}, idempotent: {}, mirrors: {}, lastWeeklySettle: '' };
 }
 let db = loadDb();
 function persist() {
@@ -21,6 +24,7 @@ function persist() {
   const tmp = dbPath + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(db));
   fs.renameSync(tmp, dbPath);
+  try { fs.copyFileSync(dbPath, dbPath + '.bak'); } catch {}
 }
 function nowOf(req) {
   if (DEV && req.headers['x-dev-now']) return Number(req.headers['x-dev-now']);
