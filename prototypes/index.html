@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>剑</text></svg>"><title>问剑堂 · 三套样板</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;transition:background .4s,color .4s}
+#switch{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;gap:6px;padding:10px 14px;backdrop-filter:blur(8px)}
+#switch button{flex:1;min-height:44px;border-radius:10px;border:1px solid #9996;background:#fff8;color:#222;font-size:14px}
+#switch button.on{background:#222;color:#fff}
+#app{max-width:480px;margin:0 auto;padding:76px 22px 110px;min-height:100vh}
+button{cursor:pointer;font:inherit}button:active{transform:scale(.97)}
+.screen{display:none}.screen.on{display:block;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;max-width:480px;margin:auto;padding:10px 22px calc(10px + env(safe-area-inset-bottom))}
+#nav button{flex:1;min-height:52px;background:none;border:none;font-size:16px;color:inherit;opacity:.55}
+#nav button.on{opacity:1;font-weight:700}
+.top{display:flex;justify-content:space-between;font-size:14px;opacity:.75;margin-bottom:8px}
+.primary{width:100%;min-height:60px;border:none;font-size:19px;font-weight:700}
+.ghost{width:100%;min-height:52px;background:none;border:none;font-size:16px;color:inherit;opacity:.75}
+.bar{height:8px;border-radius:99px;background:#8883;overflow:hidden}.bar i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.2,.9,.2,1)}
+.line{opacity:0;transform:translateY(8px);transition:.5s}.line.show{opacity:1;transform:none}
+.float{position:fixed;left:50%;top:38%;font-size:34px;font-weight:900;pointer-events:none;animation:up 1.1s ease-out forwards;z-index:8}
+@keyframes up{to{transform:translate(-50%,-90px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* A 江湖卷轴 */
+body.A{background:#f3ead6;color:#33291a;font-family:"Songti SC","STSong",serif}
+body.A .title{font-size:44px;letter-spacing:.35em;margin:26px 0 6px}
+body.A .story{font-size:19px;line-height:2;border-left:2px solid #b39b63;padding-left:18px;margin:26px 0}
+body.A .primary{background:#5b4632;color:#f7efdb;border-radius:4px;letter-spacing:.3em}
+body.A .bar i{background:#a33b2e}
+body.A #nav{border-top:1px solid #b39b6355;background:#f3ead6}
+/* B 极简爽快 */
+body.B{background:#101014;color:#f5f5f7}
+body.B .title{font-size:30px;margin:18px 0 2px}
+body.B .big{font-size:84px;font-weight:900;line-height:1.05;letter-spacing:-2px}
+body.B .big small{font-size:22px;opacity:.5;letter-spacing:0}
+body.B .primary{background:#ffd60a;color:#111;border-radius:18px;font-size:22px;min-height:68px}
+body.B .bar{height:14px}body.B .bar i{background:#ffd60a}
+body.B #nav{background:#101014;border-top:1px solid #fff2}
+body.B .story{font-size:17px;line-height:1.9}
+/* C 水墨留白 */
+body.C{background:#f7f5ef;color:#1d1d1b;font-family:"Songti SC","STSong",serif}
+body.C .title{writing-mode:vertical-rl;font-size:52px;letter-spacing:.45em;height:230px;margin:10px 0 0 auto}
+body.C .seal{display:inline-block;background:#b3352b;color:#fff;padding:5px 7px;border-radius:3px;font-size:14px;letter-spacing:.2em}
+body.C .story{font-size:18px;line-height:2.2;margin:34px 0}
+body.C .primary{background:none;color:#1d1d1b;border:1px solid #1d1d1b;border-radius:2px;letter-spacing:.5em;font-weight:400}
+body.C .bar{height:2px}body.C .bar i{background:#1d1d1b}
+body.C #nav{background:#f7f5ef;border-top:1px solid #0001}
+</style></head><body class="A">
+<div id="switch"><button data-t="A" class="on">A 江湖卷轴</button><button data-t="B">B 极简爽快</button><button data-t="C">C 水墨留白</button></div>
+<main id="app">
+<section class="screen on" id="home">
+ <div class="top"><span>炼气期 · 二层</span><span>心神 <b id="stamina">110</b></span></div>
+ <h1 class="title">问剑堂</h1>
+ <div id="homeBody"></div>
+ <button class="primary" id="goCultivate">打坐吐纳</button>
+ <button class="ghost" id="goArena">去论剑台 →</button>
+</section>
+<section class="screen" id="cultivate">
+ <div class="top"><span>参悟</span><span>心神 <b class="stamina">110</b></span></div>
+ <div id="cultBody"></div>
+ <div class="bar"><i id="expBar"></i></div>
+ <p id="expText" style="opacity:.7"></p>
+ <button class="primary" id="doCultivate">运功一周天（耗心神二十）</button>
+ <button class="ghost" data-home>回主城</button>
+</section>
+<section class="screen" id="arena">
+ <div class="top"><span>论剑台</span><span>剑望 <b id="rep">0</b></span></div>
+ <div id="arenaBody"></div>
+ <button class="primary" id="doFight">挑战青衫客 · 影（耗心神十）</button>
+ <button class="ghost" data-home>回主城</button>
+</section>
+<section class="screen" id="result">
+ <div id="resultBody"></div>
+ <button class="primary" id="again">再战一场（耗心神十）</button>
+ <button class="ghost" data-home>回主城</button>
+</section>
+</main>
+<nav id="nav"><button data-s="home" class="on">主城</button><button data-s="cultivate">参悟</button><button data-s="arena">论剑</button></nav>
+<script>
+let theme='A',stamina=110,exp=81,rep=0;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const copy={
+A:{home:'<p class="story">雨停了。堂前青石还湿着。<br>你昨日败给青衫客的那一剑，<br>还横在心里。</p>',
+cult:'<p class="story">盘膝坐下，呼吸渐缓。<br>灵气自百会而入，<br>沿经脉走完一周天。</p>',
+arena:'<p class="story">青衫客立在台心，剑未出鞘。<br>他说：昨日那一剑，你看清了吗？</p>',
+lines:['你先出手，庚金剑气破空而去。','青衫客侧身，袖口被削去一角。','他反手一剑，你横剑格住，虎口发麻。','第三剑，你看清了他的破绽。','剑光一闪，胜负已分。'],
+win:'<h1 class="title" style="font-size:38px">胜</h1><p class="story">青衫客收剑，微微颔首。<br>剑望加十五，精铁加三。</p>'},
+B:{home:'<div class="big">142<small> 战力</small></div><p class="story">差一点就能赢青衫客。<br>先吐纳，还是直接打？</p>',
+cult:'<div class="big" id="expBig">81<small> / 211 道行</small></div><p class="story">一次吐纳，道行暴涨。</p>',
+arena:'<div class="big">170<small> 对手战力</small></div><p class="story">你 142。胜：剑望+15 · 精铁+3<br>败：保底精铁+1</p>',
+lines:['-17','暴击 -25','-17','-9','最后一剑 -14'],
+win:'<div class="big">胜！</div><p class="story" style="font-size:22px">剑望 +15<br>精铁 +3</p>'},
+C:{home:'<span class="seal">问剑</span><p class="story">山静。心未静。<br>今日，先修行。</p>',
+cult:'<p class="story">闭目。<br>一呼，一吸。<br>灵气如细雨，落进丹田。</p>',
+arena:'<p class="story">台上无人说话。<br>只有风，吹动衣角。</p>',
+lines:['出剑。','格挡。','退半步。','看清了。','收剑。'],
+win:'<h1 class="title">胜</h1><p class="story">剑望加十五。<br>精铁加三。<br>心，静了一分。</p>'}};
+function render(){const c=copy[theme];$('#homeBody').innerHTML=c.home;$('#cultBody').innerHTML=c.cult;$('#arenaBody').innerHTML=c.arena;
+$('#expBar').style.width=Math.min(100,exp/211*100)+'%';$('#expText').textContent='道行 '+exp+' / 211';
+$$('.stamina,#stamina').forEach(e=>e.textContent=stamina);$('#rep').textContent=rep;}
+function show(id){$$('.screen').forEach(e=>e.classList.toggle('on',e.id===id));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));window.scrollTo(0,0);}
+$$('#switch button').forEach(b=>b.onclick=()=>{theme=b.dataset.t;document.body.className=theme;$$('#switch button').forEach(x=>x.classList.toggle('on',x===b));render();show('home');});
+$$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+$$('[data-home]').forEach(b=>b.onclick=()=>show('home'));
+$('#goCultivate').onclick=()=>show('cultivate');$('#goArena').onclick=()=>show('arena');
+function floatText(t){const d=document.createElement('div');d.className='float';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1150);}
+$('#doCultivate').onclick=()=>{if(stamina<20)return;stamina-=20;exp+=81;render();floatText('道行 +81');if(theme==='B'&&navigator.vibrate)navigator.vibrate(30);};
+function fight(){if(stamina<10)return;stamina-=10;render();show('result');
+ const lines=copy[theme].lines.map(l=>'<p class="story line" style="margin:10px 0">'+l+'</p>').join('');
+ $('#resultBody').innerHTML=lines+'<div id="settle" style="opacity:0;transition:.6s"></div>';
+ const gap=theme==='C'?900:theme==='B'?420:700;
+ $$('#resultBody .line').forEach((el,i)=>setTimeout(()=>{el.classList.add('show');if(theme==='B'&&navigator.vibrate)navigator.vibrate(15);},gap*(i+1)));
+ setTimeout(()=>{rep+=15;render();const s=$('#settle');s.innerHTML=copy[theme].win;s.style.opacity=1;floatText('剑望 +15');},gap*(lines.split('line').length)+300);}
+$('#doFight').onclick=fight;$('#again').onclick=fight;
+render();
+</script></body></html>
