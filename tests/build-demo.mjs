@@ -59,7 +59,7 @@ async function adapter(action, payload) {
     if (payload.refresh) save.counters.matchRefresh += 1;
     const list = matchList(CFG, save, now, []);
     mirrors = {}; for (const m of list) mirrors[m.mirrorId] = m;
-    result = { opponents: list.map(m => ({ mirrorId: m.mirrorId, name: m.name, level: m.level, tier: m.tier, reputation: m.reputation, powerScore: m.derived.powerScore, stale: m.stale, isReal: !!m.sourcePlayerId })) };
+    result = { opponents: list.map(m => ({ mirrorId: m.mirrorId, name: m.name, level: m.level, realm: realmName(CFG, m.level), code: null, tier: m.tier, reputation: m.reputation, powerScore: m.derived.powerScore, stale: m.stale, isReal: !!m.sourcePlayerId })) };
   }
   else if (action === 'challenge') result = challenge(CFG, save, mirrors[payload.mirrorId], now);
   else if (action === 'rank') result = { rank: rankList(CFG, [save], now) };

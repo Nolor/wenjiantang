@@ -6,6 +6,7 @@
   const cnNum = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2600); }
   function matText(cost) { return Object.entries(cost || {}).map(([k, v]) => `${cfg.materialNames[k] || (k === 'pill' ? '聚神丹' : k === 'reputation' ? '剑望' : k)}×${v}`).join(' '); }
+  function missingText(cost) { const m = Object.entries(cost || {}).filter(([k, v]) => (S.save.player.materials[k] || 0) < v).map(([k, v]) => `缺${cfg.materialNames[k] || k}${v - (S.save.player.materials[k] || 0)}`); return m.length ? m.join('、') : ''; }
   function canAfford(cost) { return Object.entries(cost || {}).every(([k, v]) => (S.save.player.materials[k] || 0) >= v); }
   async function act(action, payload, after) {
     try {
@@ -19,11 +20,11 @@
   function header() {
     const p = S.save.player, st = S.save.stamina;
     const pct = Math.min(100, st.current / cfg.constants.STAMINA_MAX * 100);
-    return `<h1>问剑堂</h1><div class="sub">${esc(p.name)} · ${esc(S.realm)}${p.title ? ' · ' + esc(p.title) : ''} · 战力 ${S.derived.powerScore}</div>
-    <div class="card"><div class="row"><span>心神</span><span>${st.current} / ${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '（溢出）' : ''}</span></div>
+    const nextIn = st.current >= cfg.constants.STAMINA_MAX ? '已满' : `下一点约${Math.max(1, Math.ceil((600000 - (Date.now() - st.lastTickAt) % 600000) / 60000))}分钟`;
+    return `<div class="topbar"><div class="row"><b class="brand">问剑堂</b><span class="muted">${esc(p.name)} · ${esc(S.realm)}${p.title ? ' · ' + esc(p.title) : ''} · 战力 ${S.derived.powerScore}</span></div>
+    <div class="row" style="margin-top:6px"><span>心神</span><span class="num">${st.current} / ${cfg.constants.STAMINA_MAX}${st.current > cfg.constants.STAMINA_MAX ? '（溢出）' : ''} · ${nextIn}</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="muted">每十分钟恢复一点 · 吐纳耗二十 · 论剑耗十${p.pills ? ` · 聚神丹×${p.pills}` : ''}</div>
-    ${p.pills ? '<button class="small" id="usePill" style="margin-top:8px">服用聚神丹（心神加二十）</button>' : ''}</div>`;
+    <div class="muted">吐纳耗二十 · 论剑耗十${p.pills ? ` · 聚神丹×${p.pills}` : ''}${p.pills ? ' <button class="small" id="usePill">服用聚神丹（加二十）</button>' : ''}</div></div>`;
   }
   function viewHome() {
     const p = S.save.player, st = S.save.stamina, a = S.save.arena;
@@ -36,18 +37,24 @@
     const noonBtn = supplyLabel('午间', st.supplyClaimed.noon, S.supplyWindow.noon, '十二点');
     const nightBtn = supplyLabel('晚间', st.supplyClaimed.night, S.supplyWindow.night, '十八点');
     const myReports = a.reports.slice(0, 3).map(r => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><span>剑望${r.reputationDelta >= 0 ? '加' : '减'}${Math.abs(r.reputationDelta)}</span></div>`).join('');
+    const dayX = Math.max(1, Math.floor((Date.now() - (p.createdAt || Date.now())) / 86400000) + 1);
+    const isNew = p.level === 1 && S.save.counters.cultivateToday === 0 && a.wins + a.losses === 0;
+    const primaryGo = p.potentialPoints > 0 && p.level > 1 ? 'character' : 'cultivate';
     return `${header()}
-    <div class="card"><h2>每日补给</h2><div class="grid2">
+    ${S.offlinePreview.exp > 0 ? `<div class="banner">洞府静修道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}，在下方每日补给处领取。</div>` : ''}
+    ${isNew ? '<div class="card"><h2>新手三步</h2><div class="muted">一、先去参悟打坐吐纳升境界；二、升级后到角色页分配资质点；三、去论剑台赢材料炼第一把剑。</div></div>' : ''}
+    <div class="card"><h2>每日补给 · 入堂第${dayX}日</h2><div class="grid2">
       <button id="supplyNoon" ${st.supplyClaimed.noon || !S.supplyWindow.noon || overflowFull ? 'disabled' : ''}>${noonBtn}</button>
       <button id="supplyNight" ${st.supplyClaimed.night || !S.supplyWindow.night || overflowFull ? 'disabled' : ''}>${nightBtn}</button></div>
       ${st.current >= cfg.constants.STAMINA_MAX && !overflowFull ? '<div class="muted" style="margin-top:8px">心神已满，补给领了会溢出保存，上限二百，不浪费。</div>' : ''}
       ${S.offlinePreview.exp > 0 ? `<div class="row" style="margin-top:12px"><span>洞府静修：道行加${S.offlinePreview.exp}${S.offlinePreview.capped ? '（已达上限）' : ''}</span><button class="small primary" id="offlineBtn">领取</button></div>` : '<div class="muted" style="margin-top:10px">洞府静修中，离线也会积累道行（上限十二小时）</div>'}
     </div>
     <div class="grid2">
-      <button class="bigbtn primary" data-go="cultivate">闭关参悟</button>
-      <button class="bigbtn primary" data-go="arena">论剑台</button>
-      <button class="bigbtn" data-go="forge">炼器坊</button>
-      <button class="bigbtn" data-go="character">角色</button>
+      <button class="bigbtn ${primaryGo === 'cultivate' ? 'primary' : ''}" data-go="cultivate">参悟</button>
+      <button class="bigbtn" data-go="arena">论剑</button>
+      <button class="bigbtn" data-go="forge">炼器</button>
+      <button class="bigbtn ${primaryGo === 'character' ? 'primary' : ''}" data-go="character">角色${p.potentialPoints > 0 ? `（${p.potentialPoints}点待分配）` : ''}</button>
+      <button class="bigbtn" data-go="quests">课业</button>
     </div>
     <div class="card" style="margin-top:12px"><h2>今日</h2>
       <div class="stat"><span>吐纳</span><span>${S.save.counters.cultivateToday} 次</span></div>
@@ -75,7 +82,7 @@
       <div class="row"><span>${esc(S.realm)}</span><span class="num">${S.expNeed ? `道行 ${p.exp} / ${S.expNeed}` : '已炼虚圆满'}</span></div>
       <div class="bar exp"><i style="width:${pct}%"></i></div>
       <p class="muted">打坐吐纳一次耗心神二十。${gainNote}吐纳只产道行，材料要去论剑台赢。</p>
-      <button class="primary bigbtn" id="cultivateBtn" style="width:100%" ${st.current < 20 ? 'disabled' : ''}>${st.current < 20 ? '心神不足二十，静养恢复中' : '打坐吐纳（耗心神二十）'}</button>
+      <button class="primary bigbtn" id="cultivateBtn" style="width:100%" ${st.current < 20 ? 'disabled' : ''}>${st.current < 20 ? `心神不足，还差${20 - st.current}点，约${(20 - st.current) * 10}分钟恢复` : '打坐吐纳（耗心神二十）'}</button>
     </div>
     <div class="card"><h2>今日修行</h2>
       <div class="stat"><span>今日已吐纳</span><span>${S.save.counters.cultivateToday} 次</span></div>
@@ -99,18 +106,20 @@
       const ratio = o.powerScore / Math.max(1, myPower);
       const hint = ratio <= 0.9 ? '<span class="hint-good">胜算较高</span>' : ratio <= 1.1 ? '<span class="hint-even">势均力敌</span>' : ratio <= 1.3 ? '<span class="hint-hard">略强于你，谨慎</span>' : '<span class="hint-hard">强敌，新手慎打</span>';
       return `<div class="card"><div><b>${esc(o.name)}</b> <span class="tag">${o.isReal ? '真人镜像' : '宗门影子'}</span><span class="tag">${cfg.arenaTiers[o.tier].name}档</span>${o.stale ? '<span class="tag">闭关中</span>' : ''}${i === 0 ? '<span class="tag tag-rec">推荐先打</span>' : ''}</div>
-      <div class="row" style="margin-top:6px"><span class="muted num">${o.level}级 · 战力 ${o.powerScore}（你 ${myPower}）· 剑望 ${o.reputation}</span>${hint}</div>
+      <div class="row" style="margin-top:6px"><span class="muted num">${esc(o.realm || '')} ${o.level}级${o.code ? ' · ' + o.code : ''} · 战力 ${o.powerScore}（你 ${myPower}）· 剑望 ${o.reputation}</span>${hint}</div>
       <button class="primary" style="width:100%;margin-top:10px" data-challenge="${esc(o.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>挑战（耗心神十）</button></div>`;
     }).join('');
     const revenge = a.revengeList.length ? `<div class="card"><h2>因果簿</h2>${a.revengeList.map(r => `<div class="row"><span>${esc(r.name || '道友')} 曾胜你镜像</span><button class="small" data-challenge="${esc(r.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>复仇（耗心神十）</button></div>`).join('')}<div class="muted">复仇胜额外剑望加五；被挑战的镜像不扣任何东西。</div></div>` : '';
     const reports = a.reports.slice(0, 8).map((r, i) => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><button class="small" data-report="${i}">看战报</button></div>`).join('');
-    const rankHtml = rank ? `<div class="card"><h2>论剑榜</h2>${rank.slice(0, 20).map((r, i) => `<div class="stat"><span>第${i + 1}名 ${esc(r.name)}${r.title ? ' · ' + esc(r.title) : ''}</span><span>剑望 ${r.reputation}</span></div>`).join('') || '<div class="muted">榜上暂无他人</div>'}</div>` : '';
+    const rankHtml = rank ? `<div class="card"><h2>论剑榜</h2>${rank.slice(0, 20).map((r, i) => `<div class="stat"><span>第${i + 1}名 ${esc(r.name)}${r.code ? ' · ' + r.code : ''}<div class="muted">${esc(r.realm || '')} ${r.level}级${r.title ? ' · ' + esc(r.title) : ''} · ${r.wins}胜</div></span><span>剑望 ${r.reputation}</span></div>`).join('') || '<div class="muted">榜上暂无他人</div>'}</div>` : '';
     return `${header()}${p.potentialPoints >= 5 ? `<div class="card"><b>还有 ${p.potentialPoints} 点资质点没分配</b><div class="muted">没加点去论剑很难赢，先分配再打。</div><button class="primary" data-go="character" style="margin-top:8px">去加点</button></div>` : ''}<div class="card"><h2>论剑台</h2>
       <div class="stat"><span>剑望</span><span>${p.reputation}</span></div>
       <div class="stat"><span>今日排位</span><span>${a.challengesToday} / ${cfg.constants.RANKED_FREE_PER_DAY} 场</span></div>
       <div class="stat"><span>战绩</span><span>${a.wins} 胜 ${a.losses} 负</span></div>
+      <div class="muted" style="margin-top:6px">胜：剑望加十五（胜剑望更高者再加五，复仇再加五），材料按档掉落（新手档精铁二至三，另有概率寒髓/灵石）；败：保底精铁一，剑望至多减五。已装备法器每场器蕴减一。</div>
       <button id="refreshMatch" style="margin-top:8px">换一批对手（免费）</button>
       <button id="showRank" style="margin-top:8px">论剑榜</button></div>
+      ${opponents.length && sorted.every(o => o.powerScore > myPower * 1.2) ? '<div class="card"><b>这批对手都比你强不少</b><div class="muted">建议先加点或炼器提升战力，或换一批；宗门影子也会刷出势均力敌的。</div><button class="primary" id="refreshMatch2" style="margin-top:8px">换一批对手（免费）</button></div>' : ''}
       ${opp || '<div class="card muted">正在匹配对手…</div>'}${revenge}
       <div class="card"><h2>你的战报</h2>${reports || '<div class="muted">还没有论剑记录</div>'}</div>${rankHtml}`;
   }
@@ -118,37 +127,58 @@
   function affixText(eq) { return (eq.affixes || []).map(a => `${a.name}${a.type === 'crit' ? '暴击加' + Math.round(a.value * 100) + '%' : a.type === 'stat_random' ? cfg.statNames[a.stat] + '加' + a.value : (cfg.derivedNames[a.type] || a.type) + '加' + a.value}`).join(' · '); }
   function viewForge() {
     const p = S.save.player;
+    const tabs = [['craft', '炼器'], ['enhance', '淬炼'], ['repair', '温养'], ['dismantle', '熔炼']];
     let body = '';
     if (forgeTab === 'craft') {
-      body = cfg.equipment.map(t => `<div class="card"><div class="row"><div><b class="q-${t.quality}">${t.name}</b> <span class="tag">${cfg.qualityNames[t.quality]}</span><span class="tag">${cfg.slotNames[t.slot]}</span>
+      const sorted = [...cfg.equipment].sort((a, b) => (canAfford(b.recipe) ? 1 : 0) - (canAfford(a.recipe) ? 1 : 0));
+      let lastSlot = '';
+      body = sorted.map(t => {
+        const head = t.slot !== lastSlot ? `<div class="muted" style="margin:4px 0 8px">${cfg.slotNames[t.slot]}</div>` : '';
+        lastSlot = t.slot;
+        const miss = missingText(t.recipe);
+        return head + `<div class="card"><div><b class="q-${t.quality}">${t.name}</b> <span class="tag">${cfg.qualityNames[t.quality]}</span><span class="tag">${cfg.slotNames[t.slot]}</span>
         <div class="muted">${Object.entries(t.stats).map(([k, v]) => (cfg.derivedNames[k] || cfg.statNames[k]) + (v >= 0 ? '加' : '减') + Math.abs(v)).join(' · ')} · 器蕴 ${t.durability}</div>
-        <div class="muted">配方：${matText(t.recipe)}</div></div>
-        <button data-craft="${t.id}" ${canAfford(t.recipe) ? '' : 'disabled'}>炼器</button></div></div>`).join('');
+        <div class="muted">配方：${matText(t.recipe)}${miss ? ` · <span class="hint-hard">${miss}</span>` : ' · 材料齐全'}</div></div>
+        <button style="width:100%;margin-top:10px" class="${miss ? '' : 'primary'}" data-craft="${t.id}" ${miss ? 'disabled' : ''}>${miss ? '炼器（' + miss + '）' : '炼器'}</button></div>`;
+      }).join('');
     } else {
-      body = p.inventory.length ? p.inventory.map(eq => {
+      const list = p.inventory;
+      body = list.length ? list.map(eq => {
         const next = eq.enhanceLevel + 1;
         const row = next <= 10 ? cfg.enhanceTable[next] : null;
         const rate = row ? Math.min(1, row.rate + (eq.pityCounter >= 3 ? 0.15 : 0)) : 0;
-        return `<div class="card"><div class="row"><div><b class="q-${eq.quality}">${equipName(eq)}</b> <span class="tag">${cfg.qualityNames[eq.quality]}</span>${eq.equipped ? '<span class="tag">已装备</span>' : ''}
-        <div class="muted">淬炼${eq.enhanceLevel ? cnNum[eq.enhanceLevel] + '重' : '未淬炼'} · 器蕴 ${eq.durability}/${eq.maxDurability}${eq.durability <= 0 ? '（器蕴耗尽，属性失效）' : ''}</div>
-        ${eq.affixes.length ? `<div class="muted">器纹：${affixText(eq)}</div>` : ''}
-        ${row ? `<div class="muted">淬炼至${cnNum[next]}重：成功率${Math.round(rate * 100)}%${eq.pityCounter >= 3 ? '（含连败保底）' : ''} · 耗${matText(row.cost)}${next >= 7 ? ' · 失败可能退落一重并崩散器纹' : ''}</div>` : '<div class="muted">已十重圆满</div>'}
-        </div></div>
-        <div class="grid3" style="margin-top:10px">
-          <button class="small" data-equip="${eq.uid}">${eq.equipped ? '卸下' : '装备'}</button>
-          <button class="small" data-enhance="${eq.uid}" ${row && canAfford(row.cost) ? '' : 'disabled'}>淬炼</button>
-          <button class="small" data-repair="${eq.uid}" ${eq.durability < eq.maxDurability && canAfford(cfg.repairCost[eq.quality]) ? '' : 'disabled'}>温养</button>
-        </div>
-        <button class="small" data-dismantle="${eq.uid}" style="margin-top:8px">熔炼（返还三成材料）</button></div>`;
+        const tpl = cfg.equipment.find(e => e.id === eq.templateId);
+        const back = tpl ? Object.entries(tpl.recipe).map(([k, v]) => [k, Math.floor(v * cfg.constants.DISMANTLE_RATE)]).filter(([, v]) => v > 0) : [];
+        const repairMiss = missingText(cfg.repairCost[eq.quality]);
+        const enhanceMiss = row ? missingText(row.cost) : '';
+        let action = '';
+        if (forgeTab === 'enhance') action = row
+          ? `<div class="muted">淬炼至${cnNum[next]}重：成功率${Math.round(rate * 100)}%${eq.pityCounter >= 3 ? '（含连败保底）' : ''} · 耗${matText(row.cost)}${enhanceMiss ? ` · <span class="hint-hard">${enhanceMiss}</span>` : ''}${next >= 7 ? ' · 失败可能退落一重并崩散器纹' : ' · 失败不降级'}</div>
+             <div class="grid2" style="margin-top:10px"><button data-equip="${eq.uid}">${eq.equipped ? '卸下' : '装备'}</button>
+             <button class="${enhanceMiss ? '' : 'primary'}" data-enhance="${eq.uid}" ${enhanceMiss ? 'disabled' : ''}>${enhanceMiss ? '淬炼（' + enhanceMiss + '）' : '淬炼'}</button></div>`
+          : '<div class="muted">已十重圆满</div>';
+        else if (forgeTab === 'repair') action = eq.durability >= eq.maxDurability
+          ? '<div class="muted">器蕴已满，无需温养</div>'
+          : `<div class="muted">温养费用：${matText(cfg.repairCost[eq.quality])}，器蕴恢复至满${repairMiss ? ` · <span class="hint-hard">${repairMiss}</span>` : ''}</div>
+             <button style="width:100%;margin-top:10px" class="${repairMiss ? '' : 'primary'}" data-repair="${eq.uid}" ${repairMiss ? 'disabled' : ''}>${repairMiss ? '温养（' + repairMiss + '）' : '温养（' + matText(cfg.repairCost[eq.quality]) + '）'}</button>`;
+        else action = `<div class="muted">熔炼实际返还：${back.length ? back.map(([k, v]) => cfg.materialNames[k] + '×' + v).join(' ') : '无（材料太少）'}${eq.equipped ? ' · 已装备，熔炼会自动卸下' : ''}</div>
+             <button style="width:100%;margin-top:10px" data-dismantle="${eq.uid}">熔炼（返还${back.length ? back.map(([k, v]) => cfg.materialNames[k] + v).join('、') : '无'}）</button>`;
+        return `<div class="card ${eq.durability <= 0 ? 'dead' : ''}"><div><b class="q-${eq.quality}">${equipName(eq)}</b> <span class="tag">${cfg.qualityNames[eq.quality]}</span>${eq.equipped ? '<span class="tag">已装备</span>' : ''}
+        <div class="muted">淬炼${eq.enhanceLevel ? cnNum[eq.enhanceLevel] + '重' : '未淬炼'} · 器蕴 ${eq.durability}/${eq.maxDurability}${eq.durability <= 0 ? ' · <span class="hint-hard">器蕴耗尽，属性失效，去温养</span>' : ''}</div>
+        ${eq.affixes.length ? `<div class="muted">器纹：${affixText(eq)}</div>` : ''}</div>${action}</div>`;
       }).join('') : '<div class="card muted">还没有装备，先去论剑赢些材料，炼第一把剑。</div>';
     }
-    return `${header()}<div class="card"><h2>炼器坊</h2><div class="muted">材料：${Object.entries(p.materials).map(([k, v]) => cfg.materialNames[k] + ' ' + v).join(' · ')}</div></div>
-    <div class="seg"><button data-forgetab="craft" class="${forgeTab === 'craft' ? 'on' : ''}">炼器</button><button data-forgetab="bag" class="${forgeTab === 'bag' ? 'on' : ''}">我的装备（${p.inventory.length}）</button></div>${body}`;
+    return `${header()}<div class="card"><h2>炼器坊</h2>
+      <div class="muted">材料只产自论剑台，胜场掉落、败场保底精铁一。</div>
+      <div class="stat"><span>材料</span><span>${Object.entries(p.materials).map(([k, v]) => cfg.materialNames[k] + ' ' + v).join(' · ')}</span></div>
+      <button data-go="arena" style="margin-top:8px">去论剑赢材料（耗心神十）</button></div>
+    <div class="seg4">${tabs.map(([k, label]) => `<button data-forgetab="${k}" class="${forgeTab === k ? 'on' : ''}">${label}</button>`).join('')}</div>${body}`;
   }
   function viewCharacter() {
     const p = S.save.player, d = S.derived;
     const pendingTotal = Object.values(pendingAlloc).reduce((a, b) => a + b, 0);
-    const stats = Object.keys(cfg.statNames).map(k => `<div class="stat"><span>${cfg.statNames[k]} ${p.baseStats[k]}${pendingAlloc[k] ? ' +' + pendingAlloc[k] : ''} <span class="muted">上限${S.statCap}</span></span>
+    const statDesc = { con: '气血', str: '攻伐', end: '护体', agi: '遁速', wit: '灵力与吐纳' };
+    const stats = Object.keys(cfg.statNames).map(k => `<div class="stat"><span>${cfg.statNames[k]} ${p.baseStats[k]}${pendingAlloc[k] ? ' +' + pendingAlloc[k] : ''} <span class="muted">上限${S.statCap} · 主${statDesc[k]}</span></span>
       <span><button class="small" data-alloc="${k}|-1" ${pendingAlloc[k] ? '' : 'disabled'}>减</button> <button class="small" data-alloc="${k}|1" ${p.potentialPoints - pendingTotal > 0 && p.baseStats[k] + (pendingAlloc[k] || 0) < S.statCap ? '' : 'disabled'}>加</button></span></div>`).join('');
     const slots = p.skillSlots.map((id, i) => {
       const locked = p.level < cfg.constants.SKILL_SLOT_UNLOCK_LEVELS[i];
@@ -159,16 +189,21 @@
       ${cfg.skills.map(s => {
         const unlocked = p.unlockedSkills.includes(s.id);
         const cond = s.unlock.level ? `${s.unlock.level}级解锁` : `剑望${s.unlock.reputation}兑换`;
-        return `<div class="stat"><span><b>${s.name}</b> <span class="tag">${s.gradeTag}</span><div class="muted">${s.desc} · 灵力${s.mpCost}</div></span>
-        ${unlocked ? `<button class="small" data-pickskill="${s.id}">装备</button>` : s.unlock.reputation ? `<button class="small" data-unlock="${s.id}" ${p.reputation >= s.unlock.reputation ? '' : 'disabled'}>${cond}</button>` : `<span class="muted">${cond}</span>`}</div>`;
-      }).join('')}<button class="small" data-pickskill="">卸下此栏</button></div>` : '';
-    const equips = p.inventory.filter(e => e.equipped).map(eq => `<div class="stat"><span class="q-${eq.quality}">${equipName(eq)}</span><span>${eq.enhanceLevel ? cnNum[eq.enhanceLevel] + '重 · ' : ''}器蕴 ${eq.durability}/${eq.maxDurability}</span></div>`).join('');
+        const equippedHere = p.skillSlots[selectedSlot] === s.id;
+        const equippedElse = p.skillSlots.includes(s.id) && !equippedHere;
+        return `<div class="stat"><span><b>${s.name}</b> <span class="tag">${s.gradeTag}</span>${equippedHere ? '<span class="tag tag-rec">已装备</span>' : equippedElse ? '<span class="tag">其他栏已装备</span>' : ''}<div class="muted">${s.desc} · 灵力${s.mpCost}</div></span>
+        ${unlocked ? `<button class="small" data-pickskill="${s.id}" ${equippedHere ? 'disabled' : ''}>${equippedHere ? '已装备' : '装备'}</button>` : s.unlock.reputation ? `<button class="small" data-unlock="${s.id}" ${p.reputation >= s.unlock.reputation ? '' : 'disabled'}>${p.reputation >= s.unlock.reputation ? cond : `剑望${p.reputation}/${s.unlock.reputation}，还差${s.unlock.reputation - p.reputation}`}</button>` : `<span class="muted">${cond}</span>`}</div>`;
+      }).join('')}<div class="grid2"><button class="small" data-pickskill="">卸下此栏</button><button class="small" id="closePicker">收起</button></div></div>` : '';
+    const equips = p.inventory.filter(e => e.equipped).map(eq => `<div class="stat ${eq.durability <= 0 ? 'dead' : ''}"><span class="q-${eq.quality}">${equipName(eq)}</span><span>${eq.enhanceLevel ? cnNum[eq.enhanceLevel] + '重 · ' : ''}器蕴 ${eq.durability}/${eq.maxDurability}${eq.durability <= 0 ? ' · 属性失效，去炼器温养' : ''}</span></div>`).join('');
     return `${header()}<div class="card"><h2>五维与资质点</h2>
       <div class="muted">资质点剩余 ${p.potentialPoints - pendingTotal} 点${pendingTotal ? `（待保存 ${pendingTotal} 点）` : ''}</div>${stats}
-      <div class="grid2" style="margin-top:10px"><button class="primary" id="saveAlloc" ${pendingTotal ? '' : 'disabled'}>保存加点</button>
+      <div class="grid2" style="margin-top:10px"><button class="primary" id="saveAlloc" ${pendingTotal ? '' : 'disabled'}>${pendingTotal ? `保存加点（${pendingTotal}点）` : '保存加点（先点加）'}</button>
       <button id="resetStats" ${p.resetCountToday ? 'disabled' : ''}>${p.resetCountToday ? '今日已重塑根骨' : '重塑根骨（每日免费一次）'}</button></div></div>
-    <div class="card"><h2>派生属性</h2>
-      ${Object.keys(cfg.derivedNames).map(k => `<div class="stat"><span>${cfg.derivedNames[k]}</span><span>${d[k]}</span></div>`).join('')}
+    <div class="card"><h2>派生属性${pendingTotal ? '（加点预览）' : ''}</h2>
+      ${Object.keys(cfg.derivedNames).map(k => {
+        const delta = { hp: (pendingAlloc.con || 0) * 12, atk: (pendingAlloc.str || 0) * 2, def: Math.round((pendingAlloc.end || 0) * 1.5), spd: pendingAlloc.agi || 0, mp: (pendingAlloc.wit || 0) * 5 }[k] || 0;
+        return `<div class="stat"><span>${cfg.derivedNames[k]}</span><span>${d[k]}${delta ? ` <span class="hint-good">→ ${d[k] + delta}</span>` : ''}</span></div>`;
+      }).join('')}
       <div class="stat"><span>暴击率</span><span>${Math.round(d.critRate * 100)}%</span></div>
       <div class="stat"><span>战力评分</span><span>${d.powerScore}</span></div></div>
     <div class="card"><h2>功法栏</h2>${slots}</div>${picker}
@@ -176,18 +211,25 @@
   }
   function viewQuests() {
     if (!quests) return `${header()}<div class="card muted">课业加载中…</div>`;
-    const list = (arr, title) => `<div class="card"><h2>${title}</h2>${arr.map(q => `<div class="stat"><span><b>${q.name}</b> <span class="muted">${Math.min(q.progress, q.target)}/${q.target} · 奖励${matText(q.reward)}</span></span>
-      <button class="small" data-claim="${q.id}" ${q.done && !q.claimed ? '' : 'disabled'}>${q.claimed ? '已领取' : q.done ? '领取' : '未完成'}</button></div>`).join('')}</div>`;
+    const howTo = { cultivate: ['去参悟打坐吐纳', 'cultivate'], arena: ['去论剑台挑战', 'arena'], forge: ['去炼器坊炼器/淬炼', 'forge'], rankedWins: ['去论剑台赢排位', 'arena'], allDaily: ['完成上面三项每日课业', 'quests'] };
+    const list = (arr, title) => `<div class="card"><h2>${title}</h2>${arr.map(q => {
+      const how = howTo[q.counter] || ['去完成', 'home'];
+      return `<div class="stat"><span><b>${q.name}</b> <span class="muted">${Math.min(q.progress, q.target)}/${q.target} · 奖励${matText(q.reward)}${q.done || q.claimed ? '' : ' · ' + how[0]}</span></span>
+      ${q.claimed ? '<span class="muted">已领取</span>' : q.done ? `<button class="small primary" data-claim="${q.id}">领取</button>` : `<button class="small" data-go="${how[1]}">去做</button>`}</div>`;
+    }).join('')}</div>`;
     return `${header()}${list(quests.daily, '修行课业（每日）')}${list(quests.weekly, '宗门功课（每周）')}
     <div class="card muted">宗门大比每周日晚十点结算：按剑望排名发奖，随后剑望软重置。跨天未领的课业奖励作废。</div>`;
   }
-  function showModal(html) { $('#sheet').innerHTML = html + '<button style="width:100%;margin-top:14px" id="closeModal">关闭</button>'; $('#modal').classList.add('open'); const close = () => $('#modal').classList.remove('open'); $('#closeModal').onclick = close; $('#modal').onclick = (e) => { if (e.target.id === 'modal') close(); }; document.onkeydown = (e) => { if (e.key === 'Escape') close(); }; $('#closeModal').focus(); }
+  let lastFocus = null;
+  function showModal(html) { lastFocus = document.activeElement; $('#sheet').innerHTML = html + '<button style="width:100%;margin-top:14px" id="closeModal">关闭</button>'; $('#modal').classList.add('open'); const close = () => { $('#modal').classList.remove('open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }; $('#closeModal').onclick = close; $('#modal').onclick = (e) => { if (e.target.id === 'modal') close(); }; document.onkeydown = (e) => { if (e.key === 'Escape') close(); }; $('#closeModal').focus(); }
   function showReport(report) {
     const loot = Object.keys(report.loot || {}).length ? matText(report.loot) : '无';
     showModal(`<div class="${report.win ? 'win' : 'lose'}">${report.win ? '论剑得胜' : '论剑落败'}</div>
-      <div class="muted">对手 ${esc(report.opponentName)} · ${report.isRanked ? '排位' : '切磋'} · 掉落 ${loot} · 剑望${report.reputationDelta >= 0 ? '加' : '减'}${Math.abs(report.reputationDelta)}</div>
+      <div class="muted">对手 ${esc(report.opponentName)} · ${report.isRanked ? '排位' : '切磋'} · 掉落 ${loot} · 剑望${report.reputationDelta >= 0 ? '加' : '减'}${Math.abs(report.reputationDelta)}${report.durabilityCost ? ' · 已装备法器器蕴减一' : ''}</div>
+      <button class="primary" style="width:100%;margin-top:10px" id="againBtn">再战一场</button>
       <div style="margin-top:10px">${report.rounds.map(e => `<div class="ev"><span class="muted">第${e.round}回合</span> ${esc(e.text)}${e.crit ? ' <b>暴击</b>' : ''}${(e.notes || []).map(n => `<div class="note">${esc(n)}</div>`).join('')}<div class="muted">你气血 ${e.actor === 'A' ? e.actorHp : e.targetHp} · 对方气血 ${e.actor === 'A' ? e.targetHp : e.actorHp}</div></div>`).join('')}</div>`);
   }
+  function bindAgain() { const b = document.querySelector('#againBtn'); if (b) b.onclick = async () => { document.querySelector('#modal').classList.remove('open'); tab = 'arena'; const r = await api('matchList', { refresh: true }); opponents = r.opponents; if (r.state) S = r.state; render(); window.scrollTo(0, 0); }; }
   function levelUpModal(ups) {
     if (!ups || !ups.length) return;
     const last = ups[ups.length - 1];
@@ -209,16 +251,24 @@
     on('#supplyNoon', () => act('claimSupply', { slot: 'noon' }, () => toast('午间补给已领')));
     on('#supplyNight', () => act('claimSupply', { slot: 'night' }, () => toast('晚间补给已领')));
     on('#offlineBtn', () => act('offlineSettle', {}, r => { toast(`洞府静修道行加${r.offline.exp}`); levelUpModal(r.offline.levelUps); }));
-    on('#cultivateBtn', () => act('cultivate', {}, r => { toast(`吐纳道行加${r.exp}`); levelUpModal(r.levelUps); }));
+    on('#cultivateBtn', () => {
+      const btn = document.querySelector('#cultivateBtn');
+      let done = false;
+      const finish = () => { if (done) return; done = true; act('cultivate', {}, r => { toast(`吐纳道行加${r.exp}`); levelUpModal(r.levelUps); }); };
+      btn.disabled = true; btn.textContent = '运功中…点此跳过';
+      btn.onclick = finish;
+      setTimeout(finish, 3000);
+    });
+    on('#refreshMatch2', async () => { const r = await act('matchList', { refresh: true }); if (r) opponents = r.opponents; render(); });
     on('#refreshMatch', async () => { const r = await act('matchList', { refresh: true }); if (r) opponents = r.opponents; render(); });
     on('#showRank', async () => { const r = await act('rank', {}); if (r) rank = r.rank; render(); });
     document.querySelectorAll('[data-challenge]').forEach(b => b.onclick = async () => {
       const r = await act('challenge', { mirrorId: b.dataset.challenge });
-      if (r && r.report) showReport(r.report);
+      if (r && r.report) { showReport(r.report); bindAgain(); }
     });
-    document.querySelectorAll('[data-report]').forEach(b => b.onclick = () => showReport(S.save.arena.reports[Number(b.dataset.report)]));
+    document.querySelectorAll('[data-report]').forEach(b => b.onclick = () => { showReport(S.save.arena.reports[Number(b.dataset.report)]); bindAgain(); });
     document.querySelectorAll('[data-forgetab]').forEach(b => b.onclick = () => { forgeTab = b.dataset.forgetab; render(); });
-    document.querySelectorAll('[data-craft]').forEach(b => b.onclick = () => act('craft', { templateId: b.dataset.craft }, () => { toast('炼器成功'); forgeTab = 'bag'; }));
+    document.querySelectorAll('[data-craft]').forEach(b => b.onclick = () => act('craft', { templateId: b.dataset.craft }, () => { toast('炼器成功'); forgeTab = 'enhance'; }));
     document.querySelectorAll('[data-enhance]').forEach(b => b.onclick = () => act('enhance', { equipUid: b.dataset.enhance }, r => toast(r.result === 'success' ? '淬炼成功' : r.clearedAffix ? '淬炼失败，一道器纹崩散' : r.downgraded ? '淬炼失败，退落一重' : '淬炼失败，材料已耗')));
     document.querySelectorAll('[data-repair]').forEach(b => b.onclick = () => act('repair', { equipUid: b.dataset.repair }, () => toast('温养完成，器蕴已满')));
     document.querySelectorAll('[data-dismantle]').forEach(b => b.onclick = () => { if (confirm('熔炼这件装备？返还三成材料。')) act('dismantle', { equipUid: b.dataset.dismantle }, r => toast('熔炼返还 ' + matText(r.returned))); });
@@ -231,6 +281,7 @@
       pendingAlloc[k] = Math.max(0, (pendingAlloc[k] || 0) + Number(d));
       render();
     });
+    on('#closePicker', () => { selectedSlot = null; render(); });
     on('#saveAlloc', () => act('allocate', pendingAlloc, () => { pendingAlloc = {}; toast('加点已生效，论剑镜像已更新'); }));
     on('#resetStats', () => { if (confirm('重塑根骨？资质点全额返还。')) act('resetStats', {}, r => toast(`返还资质点${r.returned}点`)); });
     document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { selectedSlot = Number(b.dataset.slot); render(); });
@@ -242,7 +293,7 @@
     });
   }
   async function go(next) {
-    tab = next; render();
+    tab = next; render(); window.scrollTo(0, 0);
     if (next === 'arena' && !opponents.length) { const r = await api('matchList', {}); opponents = r.opponents; if (r.state) S = r.state; render(); }
     if (next === 'quests') { const r = await api('quests', {}); quests = r.quests; if (r.state) S = r.state; render(); }
   }

@@ -378,7 +378,17 @@ export function matchList(cfg, save, now, otherSaves = []) {
     .filter(m => Math.abs(m.derived.powerScore - myPower) <= Math.max(50, myPower * 0.2));
   const list = [];
   for (const m of reals.slice(0, 3)) list.push(m);
-  let i = 0;
+  // NPC 候选池挑战力最接近玩家的，避免新手被强敌糊脸（推荐战力±20%）
+  const pool = [];
+  for (let i = 0; i < 16; i++) pool.push(npcMirror(cfg, save, now, i));
+  pool.sort((a, b) => Math.abs(a.derived.powerScore - myPower) - Math.abs(b.derived.powerScore - myPower));
+  const usedNames = new Set(list.map(m => m.name));
+  for (const m of pool) {
+    if (list.length >= 3) break;
+    if (usedNames.has(m.name)) continue;
+    usedNames.add(m.name); list.push(m);
+  }
+  let i = 16;
   while (list.length < 3) { list.push(npcMirror(cfg, save, now, i)); i += 1; }
   return list;
 }
@@ -428,7 +438,7 @@ export function challenge(cfg, save, mirror, now, opts = {}) {
     battleId: newUid('bt', now), battleVersion: cfg.battleVersion, seed,
     opponentMirrorId: mirror.mirrorId, opponentName: mirror.name, opponentLevel: mirror.level,
     isRanked: ranked, win: result.challengerWin, rounds: result.events,
-    loot, reputationDelta, createdAt: now, finalHp: result.finalHp, maxHp: result.maxHp,
+    loot, reputationDelta, durabilityCost: save.player.inventory.some(e => e.equipped) ? 1 : 0, createdAt: now, finalHp: result.finalHp, maxHp: result.maxHp,
   };
   save.arena.reports.unshift(report);
   save.arena.reports = save.arena.reports.slice(0, 20);
@@ -437,6 +447,7 @@ export function challenge(cfg, save, mirror, now, opts = {}) {
 export function rankList(cfg, allSaves, now) {
   return allSaves.map(s => ({
     playerId: s.playerId, name: s.player.name, level: s.player.level, realm: realmName(cfg, s.player.level),
+    code: '堂' + (hashSeed(s.playerId) % 9000 + 1000),
     reputation: s.player.reputation, wins: s.arena.wins, title: s.player.title && s.player.titleExpireAt > now ? s.player.title : null,
   })).sort((a, b) => b.reputation - a.reputation || b.wins - a.wins).slice(0, 100);
 }
@@ -487,3 +498,5 @@ export function claimQuest(cfg, save, questId, now) {
   }
   return { reward: q.reward };
 }
+
+export { realmName, hashSeed };

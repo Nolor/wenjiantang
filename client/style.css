@@ -51,3 +51,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .sheet{overscroll-behavior:contain}
 .tabs{padding-bottom:env(safe-area-inset-bottom)}
 @media (hover:hover){button:hover{border-color:var(--gold)}}
+.topbar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.brand{color:var(--gold2);letter-spacing:.3em;font-size:18px}
+.banner{background:#4a3a14;border:1px solid var(--gold);color:var(--gold2);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.seg4 button.on{background:linear-gradient(180deg,#a97f35,#7d5c20);color:#fff8e7}
+button.small{min-height:44px;padding:8px 12px}
+.dead{opacity:.55}
