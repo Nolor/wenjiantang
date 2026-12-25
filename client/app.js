@@ -105,7 +105,7 @@
     const revenge = a.revengeList.length ? `<div class="card"><h2>因果簿</h2>${a.revengeList.map(r => `<div class="row"><span>${esc(r.name || '道友')} 曾胜你镜像</span><button class="small" data-challenge="${esc(r.mirrorId)}" ${S.save.stamina.current < 10 ? 'disabled' : ''}>复仇（耗心神十）</button></div>`).join('')}<div class="muted">复仇胜额外剑望加五；被挑战的镜像不扣任何东西。</div></div>` : '';
     const reports = a.reports.slice(0, 8).map((r, i) => `<div class="stat"><span>${r.win ? '胜' : '败'} ${esc(r.opponentName)}${r.isRanked ? '（排位）' : '（切磋）'}</span><button class="small" data-report="${i}">看战报</button></div>`).join('');
     const rankHtml = rank ? `<div class="card"><h2>论剑榜</h2>${rank.slice(0, 20).map((r, i) => `<div class="stat"><span>第${i + 1}名 ${esc(r.name)}${r.code ? ' · ' + r.code : ''}<div class="muted">${esc(r.realm || '')} ${r.level}级${r.title ? ' · ' + esc(r.title) : ''} · ${r.wins}胜</div></span><span>剑望 ${r.reputation}</span></div>`).join('') || '<div class="muted">榜上暂无他人</div>'}</div>` : '';
-    return `${header()}${p.potentialPoints >= 5 ? `<div class="card"><b>还有 ${p.potentialPoints} 点资质点没分配</b><div class="muted">没加点去论剑很难赢，先分配再打。</div><button data-go="character" style="margin-top:8px">去加点</button></div>` : ''}<div class="card"><img src="/arena.webp" alt="论剑台" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">论剑台</h2>
+    return `${header()}${p.potentialPoints >= 5 ? `<button data-go="character" style="width:100%;margin-bottom:12px">有 ${p.potentialPoints} 点资质点，先加点再打 →</button>` : ''}<div class="card"><img src="/arena.webp" alt="论剑台" style="width:100%;border-radius:6px"><h2 style="margin-top:14px">论剑台</h2>
       <div class="stat"><span>剑望</span><span>${p.reputation}</span></div>
       <div class="stat"><span>今日排位</span><span>${a.challengesToday} / ${cfg.constants.RANKED_FREE_PER_DAY} 场</span></div>
       <div class="stat"><span>战绩</span><span>${a.wins} 胜 ${a.losses} 负</span></div>
@@ -190,8 +190,8 @@
     const equips = p.inventory.filter(e => e.equipped).map(eq => `<div class="stat ${eq.durability <= 0 ? 'dead' : ''}"><span class="q-${eq.quality}">${equipName(eq)}</span><span>${eq.enhanceLevel ? cnNum[eq.enhanceLevel] + '重 · ' : ''}器蕴 ${eq.durability}/${eq.maxDurability}${eq.durability <= 0 ? ' · 属性失效，去炼器温养' : ''}</span></div>`).join('');
     return `${header()}<div class="card"><h2>五维与资质点</h2>
       <div class="muted">资质点剩余 ${p.potentialPoints - pendingTotal} 点${pendingTotal ? `（待保存 ${pendingTotal} 点）` : ''}</div>${stats}
-      <div class="grid2" style="margin-top:10px"><button class="primary" id="saveAlloc" ${pendingTotal ? '' : 'disabled'}>${pendingTotal ? `保存加点（${pendingTotal}点）` : '保存加点（先点加）'}</button>
-      <button id="resetStats" ${p.resetCountToday ? 'disabled' : ''}>${p.resetCountToday ? '今日已重塑根骨' : '重塑根骨（每日免费一次）'}</button></div></div>
+      <div class="grid2" style="margin-top:10px"><button class="primary" id="saveAlloc" ${pendingTotal ? '' : 'disabled'}>${pendingTotal ? `保存加点（${pendingTotal}点）` : '保存加点'}</button>
+      <button id="resetStats" ${p.resetCountToday ? 'disabled' : ''}>${p.resetCountToday ? '今日已重塑根骨' : '重塑根骨（免费）'}</button></div></div>
     <div class="card"><h2>派生属性${pendingTotal ? '（加点预览）' : ''}</h2>
       ${Object.keys(cfg.derivedNames).map(k => {
         const delta = { hp: (pendingAlloc.con || 0) * 12, atk: (pendingAlloc.str || 0) * 2, def: Math.round((pendingAlloc.end || 0) * 1.5), spd: pendingAlloc.agi || 0, mp: (pendingAlloc.wit || 0) * 5 }[k] || 0;
