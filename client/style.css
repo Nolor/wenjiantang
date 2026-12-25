@@ -62,3 +62,11 @@ button.primary{min-height:68px;font-size:21px;border-radius:14px}
 
 button.primary:disabled{opacity:.78}
 .tabs button{padding-top:14px}
+
+@keyframes pageIn{from{transform:translateY(10px)}to{transform:none}}
+#app{animation:pageIn .28s ease-out}
+button{transition:transform .12s ease,filter .12s ease}
+button:active{transform:scale(.97)}
+.tabs button.on svg{transform:scale(1.15)}
+.tabs svg{transition:transform .18s ease}
+@media (prefers-reduced-motion:reduce){#app,button,.tabs svg{animation:none;transition:none}}
