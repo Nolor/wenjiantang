@@ -85,3 +85,12 @@ button:active{transform:scale(.96);opacity:.85}
 .pill,.tag{border-radius:999px;backdrop-filter:blur(12px)}
 h1{font-size:34px;font-weight:800;letter-spacing:.02em;text-align:left}
 input{border-radius:12px;min-height:44px}
+/* iOS redesign override */
+body{background:#f2f2f7!important;color:#1c1c1e}
+.card{background:#fff!important;border:none!important}
+button{background:#e9e9ee;color:#1c1c1e;border:none}
+button.primary{background:#b5651d;color:#fff}
+.pill{background:#fff}
+.tabs{background:#ffffffcc}
+.muted{color:#8e8e93!important}
+.bar{background:#e5e5ea}.bar i{background:#b5651d}
