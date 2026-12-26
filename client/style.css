@@ -76,3 +76,12 @@ button:active{transform:scale(.97)}
 
 .row{flex-wrap:wrap;gap:4px 10px}.row>*{min-width:0}.hint-good,.hint-even,.hint-hard{white-space:nowrap;flex-shrink:0}
 /* two screens */
+/* iOS latest: Liquid Glass tab bar, SF type, 44pt targets, inset grouped cards */
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif}
+button{min-height:44px;border-radius:14px;transition:transform .18s cubic-bezier(.34,1.56,.64,1),opacity .18s}
+button:active{transform:scale(.96);opacity:.85}
+.card{border-radius:20px;box-shadow:0 1px 3px #0001,0 8px 24px #0000000d}
+.tabs{backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:#f5f0e1cc;border-top:1px solid #00000014}
+.pill,.tag{border-radius:999px;backdrop-filter:blur(12px)}
+h1{font-size:34px;font-weight:800;letter-spacing:.02em;text-align:left}
+input{border-radius:12px;min-height:44px}
