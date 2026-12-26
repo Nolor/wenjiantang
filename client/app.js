@@ -42,7 +42,7 @@
     const primaryGo = p.potentialPoints > 0 && p.level > 1 ? 'character' : 'cultivate';
     return `${header()}
     <h1>侠客行</h1><img src="/hero.webp" alt="侠客行" style="width:100%;border-radius:6px;margin:6px 0 4px">
-    <div style="display:flex;gap:8px;margin:14px 0">
+    <div style="background:#fff8;border-left:4px solid #c67b5c;padding:12px 14px;line-height:1.9;margin:10px 0">雨停了，山道泥泞。你背着旧剑下山，茶摊上有人议论：昨夜论剑台，又有人一招败了守擂人。</div><div style="display:flex;gap:8px;margin:14px 0">
 <span class="pill"><svg class="ic"><use href="#i-jade"/></svg> 灵石 ${p.materials.jade ?? 0}</span><span class="pill"><svg class="ic"><use href="#i-rep"/></svg> 剑望 ${a.reputation ?? p.reputation}</span><span class="pill"><svg class="ic"><use href="#i-iron"/></svg> 精铁 ${p.materials.iron ?? 0}</span><span class="pill"><svg class="ic"><use href="#i-cold"/></svg> 寒髓 ${p.materials.coldIron ?? 0}</span></div>
 <div class="row"><b style="font-size:19px">${esc(p.name)}</b><span class="muted">${esc(S.realm)} · 入江湖第${dayX}日</span></div>
 <div class="bar" style="height:9px"><i style="width:${S.expNeed ? Math.min(100, p.exp / S.expNeed * 100) : 100}%"></i></div>
